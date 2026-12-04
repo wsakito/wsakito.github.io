@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Кофейня «Зерно» на Петроградской</title>
+  <meta name="description" content="Лендинг кофейни Зерно. Демо-проект Sakito.">
+  <meta name="theme-color" content="#2b1d16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js'); if (self !== top) document.documentElement.classList.add('framed');</script>
+  <style>
+    /* Hallmark · demo: coffee shop landing for the Sakito portfolio · genre: editorial · espresso ground, cream ink, one crema accent · Alegreya and Golos Text */
+    /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a generic cafe hero; led with the drink of the day and a live open or closed status */
+    :root {
+      --c-bg: oklch(22% 0.03 45); --c-bg-2: oklch(27% 0.035 45); --c-card: oklch(31% 0.035 45);
+      --c-ink: oklch(94% 0.025 80); --c-ink-2: oklch(84% 0.03 75); --c-muted: oklch(72% 0.03 70); --c-rule: oklch(94% 0.025 80 / 0.14);
+      --c-crema: oklch(78% 0.12 70); --c-on-crema: oklch(22% 0.03 45); --c-open: oklch(78% 0.14 150);
+      --c-veil: oklch(22% 0.03 45 / 0.7); --c-steam: oklch(94% 0.025 80 / 0.16); --c-open-glow: oklch(78% 0.14 150 / 0.6); --c-open-fade: oklch(78% 0.14 150 / 0);
+      --f-d: "Alegreya", Georgia, serif; --f-b: "Golos Text", system-ui, sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1); --pad: clamp(16px, 5vw, 56px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; background: var(--c-bg); color: var(--c-ink); font: 400 1rem/1.6 var(--f-b); -webkit-font-smoothing: antialiased; padding-bottom: env(safe-area-inset-bottom); }
+    h1, h2, h3 { margin: 0; font-family: var(--f-d); font-weight: 700; line-height: 1; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--c-crema); outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 1100px; margin-inline: auto; padding-inline: max(var(--pad), env(safe-area-inset-left)) max(var(--pad), env(safe-area-inset-right)); }
+    .back { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); z-index: 10; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-rule); background: var(--c-veil); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.875rem; text-decoration: none; transition: background-color 200ms var(--ease), transform 120ms var(--ease); }
+    .back:hover { background: var(--c-card); }
+    .back:active { transform: scale(0.96); }
+    .framed .back { display: none; }
+
+    .hero { min-height: 92svh; display: grid; align-content: center; padding-block: 96px 56px; position: relative; overflow: hidden; }
+    .hero__grid { display: grid; gap: 48px; align-items: center; }
+    .today { position: relative; margin: 64px 0 0; padding: 28px; border-radius: 24px; background: var(--c-card); display: grid; gap: 8px; }
+    .today__label { font-size: 0.875rem; color: var(--c-muted); }
+    .today__name { font-family: var(--f-d); font-weight: 700; font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1; }
+    .today__notes { color: var(--c-ink-2); }
+    .today__row { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; margin-top: 8px; border-top: 1px solid var(--c-rule); }
+    .today__price { font-family: var(--f-d); font-weight: 700; font-size: 1.75rem; color: var(--c-crema); font-variant-numeric: tabular-nums; }
+    .steam { position: absolute; left: 10%; right: 10%; top: -70%; height: 90%; pointer-events: none; }
+    .steam span { position: absolute; bottom: 0; width: 18%; height: 70%; border-radius: 50%; background: radial-gradient(closest-side, var(--c-steam), transparent); animation: steam 6s var(--ease) infinite; }
+    .steam span:nth-child(1) { left: 20%; } .steam span:nth-child(2) { left: 42%; animation-delay: -2s; } .steam span:nth-child(3) { left: 64%; animation-delay: -4s; }
+    @keyframes steam { 0% { transform: translateY(30%) scale(0.6); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-40%) scale(1.3); opacity: 0; } }
+    .hero__in { position: relative; }
+    .status { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--c-rule); border-radius: 999px; font-size: 0.875rem; color: var(--c-ink-2); }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-muted); }
+    .status.is-open i { background: var(--c-open); animation: pulse 1.8s var(--ease) infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--c-open-glow); } 100% { box-shadow: 0 0 0 10px var(--c-open-fade); } }
+    .hero h1 { font-size: clamp(4rem, 20vw, 10rem); }
+    .hero p { margin-top: 16px; font-size: 1.125rem; color: var(--c-ink-2); max-width: 30ch; }
+    .hero__in > * { animation: up 900ms var(--ease) both; }
+    .hero__in > :nth-child(2) { animation-delay: 120ms; } .hero__in > :nth-child(3) { animation-delay: 240ms; } .hero__in > :nth-child(4) { animation-delay: 360ms; }
+    @keyframes up { from { opacity: 0.001; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 28px; padding: 0 24px; border-radius: 999px; border: 0; background: var(--c-crema); color: var(--c-on-crema); font: 600 1rem/1 var(--f-b); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 120ms var(--ease), background-color 200ms var(--ease); }
+    .btn:hover { background: var(--c-ink); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled, .tab:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+
+    section { padding-block: clamp(64px, 10vw, 120px); }
+    .h2 { font-size: clamp(2.75rem, 9vw, 4.5rem); }
+    .menu { background: var(--c-bg-2); }
+    .tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; padding: 4px; border: 1px solid var(--c-rule); border-radius: 999px; max-width: 440px; }
+    .tabs__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--c-crema); transition: transform 450ms var(--ease); }
+    .tab { position: relative; z-index: 1; min-height: 44px; border: 0; background: none; color: var(--c-ink-2); font: 600 0.9375rem/1 var(--f-b); border-radius: 999px; cursor: pointer; white-space: nowrap; transition: color 200ms var(--ease); }
+    .tab:hover { color: var(--c-ink); }
+    .tab:active { opacity: 0.8; }
+    .tab[aria-selected="true"] { color: var(--c-on-crema); }
+    .list { list-style: none; margin: 24px 0 0; padding: 0; }
+    .list[hidden] { display: none; }
+    .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--c-rule); }
+    .list h3 { font-size: 1.625rem; }
+    .list .price { font-family: var(--f-d); font-weight: 700; font-size: 1.5rem; color: var(--c-crema); font-variant-numeric: tabular-nums; }
+    .list p { grid-column: 1 / -1; color: var(--c-muted); font-size: 0.9375rem; }
+    .list.is-enter li { animation: up 500ms var(--ease) both; }
+    .list.is-enter li:nth-child(2) { animation-delay: 60ms; } .list.is-enter li:nth-child(3) { animation-delay: 120ms; } .list.is-enter li:nth-child(4) { animation-delay: 180ms; }
+
+    .visit__grid { display: grid; gap: 40px; }
+    .hours { list-style: none; margin: 24px 0 0; padding: 0; }
+    .hours li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--c-rule); color: var(--c-ink-2); }
+    .hours li.is-today { color: var(--c-ink); font-weight: 600; }
+    .addr { display: grid; gap: 8px; padding: 24px; border-radius: 20px; background: var(--c-card); }
+    .addr h3 { font-size: 2rem; }
+    .addr p { color: var(--c-ink-2); }
+    .addr a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-crema); transition: color 200ms var(--ease); }
+    .addr a:hover { color: var(--c-ink); }
+    .addr a:active { opacity: 0.8; }
+
+    .beans__list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+    .beans__list li { padding: 24px; border-radius: 20px; border: 1px solid var(--c-rule); display: grid; gap: 8px; transition: transform 300ms var(--ease), border-color 300ms var(--ease); }
+    .beans__list li:hover { transform: translateY(-4px); border-color: var(--c-crema); }
+    .beans__list h3 { font-size: 2rem; }
+    .beans__list p { color: var(--c-ink-2); }
+    footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--c-rule); font-size: 0.875rem; color: var(--c-muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-ink); transition: color 200ms var(--ease); }
+    footer a:hover { color: var(--c-crema); }
+    footer a:active { opacity: 0.8; }
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+    @media (min-width: 48rem) { .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } .today { margin-top: 0; } .beans__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .visit__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; } .list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; } .list[hidden] { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../" target="_top">К портфолио Sakito</a>
+  <header class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__in">
+        <h1>Зерно</h1>
+        <p>Кофе с собой и завтраки на Петроградской.</p>
+        <a class="btn" href="#menu">Смотреть меню</a>
+      </div>
+      <figure class="today" aria-label="Напиток дня">
+        <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="today__label">Напиток дня</p>
+        <p class="today__name">Фильтр, Эфиопия</p>
+        <p class="today__notes">Бергамот, персик, чёрный чай.</p>
+        <div class="today__row"><span>Кружка 300 мл</span><span class="today__price">220 ₽</span></div>
+        <p class="status" data-status><i aria-hidden="true"></i><span>Открыто до 21:00</span></p>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="menu" id="menu" aria-labelledby="menu-t">
+      <div class="wrap">
+        <h2 class="h2 reveal" id="menu-t">Меню</h2>
+        <div class="tabs" role="tablist" aria-label="Разделы меню">
+          <span class="tabs__thumb" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="t-c" aria-selected="true" aria-controls="m-c">Кофе</button>
+          <button class="tab" role="tab" id="t-n" aria-selected="false" aria-controls="m-n" tabindex="-1">Не кофе</button>
+          <button class="tab" role="tab" id="t-f" aria-selected="false" aria-controls="m-f" tabindex="-1">Еда</button>
+        </div>
+        <ul class="list" role="tabpanel" id="m-c" aria-labelledby="t-c">
+          <li><h3>Эспрессо</h3><span class="price">160 ₽</span><p>Бразилия и Эфиопия, шоколад и ягоды</p></li>
+          <li><h3>Флэт уайт</h3><span class="price">260 ₽</span><p>Двойной эспрессо и молоко, 250 мл</p></li>
+          <li><h3>Раф лаванда</h3><span class="price">320 ₽</span><p>Сливки, лавандовый сироп, 300 мл</p></li>
+          <li><h3>Фильтр дня</h3><span class="price">220 ₽</span><p>Спросите у бариста, что заварили сегодня</p></li>
+        </ul>
+        <ul class="list" role="tabpanel" id="m-n" aria-labelledby="t-n" hidden>
+          <li><h3>Какао</h3><span class="price">240 ₽</span><p>Бельгийский шоколад, 300 мл</p></li>
+          <li><h3>Матча латте</h3><span class="price">310 ₽</span><p>На овсяном молоке</p></li>
+          <li><h3>Чай с облепихой</h3><span class="price">210 ₽</span><p>Чайник на двоих</p></li>
+        </ul>
+        <ul class="list" role="tabpanel" id="m-f" aria-labelledby="t-f" hidden>
+          <li><h3>Круассан</h3><span class="price">180 ₽</span><p>Печём каждое утро в 8:00</p></li>
+          <li><h3>Сырники</h3><span class="price">340 ₽</span><p>Со сметаной и ягодным соусом</p></li>
+          <li><h3>Брускетта с лососем</h3><span class="price">390 ₽</span><p>Сливочный сыр, огурец, укроп</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="beans" aria-labelledby="beans-t">
+      <div class="wrap">
+        <h2 class="h2 reveal" id="beans-t">Зёрна с собой</h2>
+        <ul class="beans__list reveal">
+          <li><h3>Бразилия</h3><p>Орех и молочный шоколад. Для эспрессо и турки.</p></li>
+          <li><h3>Эфиопия</h3><p>Бергамот и персик. Для воронки и фильтра.</p></li>
+          <li><h3>Колумбия</h3><p>Карамель и слива. На каждый день.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="visit-t">
+      <div class="wrap visit__grid">
+        <div class="reveal">
+          <h2 class="h2" id="visit-t">Заходите</h2>
+          <ul class="hours" data-hours>
+            <li data-day="1"><span>Понедельник</span><span>с 8:00 до 21:00</span></li>
+            <li data-day="2"><span>Вторник</span><span>с 8:00 до 21:00</span></li>
+            <li data-day="3"><span>Среда</span><span>с 8:00 до 21:00</span></li>
+            <li data-day="4"><span>Четверг</span><span>с 8:00 до 21:00</span></li>
+            <li data-day="5"><span>Пятница</span><span>с 8:00 до 22:00</span></li>
+            <li data-day="6"><span>Суббота</span><span>с 9:00 до 22:00</span></li>
+            <li data-day="0"><span>Воскресенье</span><span>с 9:00 до 20:00</span></li>
+          </ul>
+        </div>
+        <div class="addr reveal">
+          <h3>Большой проспект П.С., 12</h3>
+          <p>Пять минут от метро «Петроградская». Есть розетки и окно на улицу.</p>
+          <a href="https://yandex.ru/maps/?text=Санкт-Петербург%20Большой%20проспект%20П.С." target="_blank" rel="noopener">Открыть на карте</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Кофейня «Зерно», демо</p>
+      <p>Сайт сделал <a href="../../" target="_top">Sakito</a>, <a href="https://t.me/wsakito" target="_blank" rel="noopener">@wsakito</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    const hours = { 0: [9, 20], 1: [8, 21], 2: [8, 21], 3: [8, 21], 4: [8, 21], 5: [8, 22], 6: [9, 22] };
+    const now = new Date(); const day = now.getDay(); const [o, c] = hours[day]; const h = now.getHours() + now.getMinutes() / 60;
+    const st = document.querySelector('[data-status]'); const open = h >= o && h < c;
+    st.classList.toggle('is-open', open);
+    st.querySelector('span').textContent = open ? `Открыто до ${c}:00` : `Закрыто, откроемся в ${hours[h >= c ? (day + 1) % 7 : day][0]}:00`;
+    document.querySelector(`[data-day="${day}"]`)?.classList.add('is-today');
+
+    const tabs = [...document.querySelectorAll('.tab')]; const thumb = document.querySelector('.tabs__thumb');
+    const select = (i, focus) => {
+      tabs.forEach((t, j) => {
+        const on = i === j; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(t.getAttribute('aria-controls')); p.hidden = !on;
+        if (on) { p.classList.remove('is-enter'); void p.offsetWidth; p.classList.add('is-enter'); }
+      });
+      thumb.style.transform = `translateX(${i * 100}%)`;
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); select((i + d + tabs.length) % tabs.length, true); } });
+    });
+  </script>
+</body>
+</html>

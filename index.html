@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sakito: сайты под ваш повод</title>
+  <meta name="description" content="Sakito делает сайты: свадебные приглашения, сайты компаний, лендинги и био-страницы. Стоимость зависит от ваших требований. Telegram: @wsakito.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Sakito: сайты под ваш повод">
+  <meta property="og:description" content="Свадебные приглашения, сайты компаний, лендинги и био-страницы.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script>document.documentElement.classList.add('js'); if (sessionStorage.getItem('sakito-in')) document.documentElement.classList.add('entered');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+
+  <button class="gate" type="button" data-gate>
+    <span class="gate__name">Sakito</span>
+    <span class="gate__hint">нажмите, чтобы войти</span>
+  </button>
+
+  <button class="rail-btn" type="button" aria-expanded="false" aria-controls="rail" data-rail-btn>
+    <span class="rail-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>Разделы</span>
+  </button>
+
+  <nav class="rail" id="rail" aria-label="Разделы">
+    <ol class="rail__list" role="list">
+      <li><a href="#profile" data-rail-link><span class="rail__label">Профиль</span><span class="rail__dot" aria-hidden="true"></span></a></li>
+      <li><a href="#work" data-rail-link><span class="rail__label">Работы</span><span class="rail__dot" aria-hidden="true"></span></a></li>
+      <li><a href="#services" data-rail-link><span class="rail__label">Услуги</span><span class="rail__dot" aria-hidden="true"></span></a></li>
+      <li><a href="#process" data-rail-link><span class="rail__label">Как я работаю</span><span class="rail__dot" aria-hidden="true"></span></a></li>
+      <li><a href="#faq" data-rail-link><span class="rail__label">Вопросы</span><span class="rail__dot" aria-hidden="true"></span></a></li>
+      <li><a href="#contact" data-rail-link><span class="rail__label">Связь</span><span class="rail__dot" aria-hidden="true"></span></a></li>
+    </ol>
+    <button class="motion" type="button" aria-pressed="false" data-motion>
+      <span class="motion__on">Остановить анимацию</span>
+      <span class="motion__off">Включить анимацию</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <section class="profile" id="profile" aria-labelledby="name">
+      <article class="card">
+        <a class="card__pin" href="https://t.me/wsakito" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="currentColor"/></svg>
+          <span>@wsakito</span>
+        </a>
+
+        <svg class="avatar" viewBox="0 0 80 80" role="img" aria-label="Знак Sakito: созвездие в форме буквы S">
+          <g class="avatar__lines" fill="none" stroke="currentColor" stroke-width="1"><path d="M58 18 L36 14 L20 26 L34 40 L50 44 L60 58 L42 68 L20 62" pathLength="1"/></g>
+          <g class="avatar__stars" fill="currentColor"><circle cx="58" cy="18" r="2.6"/><circle cx="36" cy="14" r="1.8"/><circle cx="20" cy="26" r="2.2"/><circle cx="34" cy="40" r="3"/><circle cx="50" cy="44" r="1.8"/><circle cx="60" cy="58" r="2.4"/><circle cx="42" cy="68" r="1.8"/><circle cx="20" cy="62" r="2.6"/></g>
+        </svg>
+
+        <div class="card__title">
+          <h1 id="name">Sakito</h1>
+          <ul class="badges" role="list">
+            <li><span class="tip" tabindex="0" aria-label="Вёрстка вручную"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tip__text" role="tooltip">Вёрстка вручную</span></span></li>
+            <li><span class="tip" tabindex="0" aria-label="Живые анимации"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4Z" fill="currentColor"/></svg><span class="tip__text" role="tooltip">Живые анимации</span></span></li>
+            <li><span class="tip" tabindex="0" aria-label="Сначала телефон"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 12h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="tip__text" role="tooltip">Сначала телефон</span></span></li>
+          </ul>
+        </div>
+
+        <p class="card__bio">Делаю <span class="typed" data-typed data-words="свадебные приглашения|сайты компаний|лендинги|био-страницы">свадебные приглашения</span><span class="caret" aria-hidden="true"></span></p>
+
+        <div class="card__actions">
+          <a class="btn btn--primary" href="https://t.me/wsakito" target="_blank" rel="noopener">Написать в Telegram</a>
+          <ul class="socials" role="list">
+            <li><a class="tip social" href="#work" aria-label="Работы"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7.5h15" stroke="currentColor" stroke-width="1.5"/></svg><span class="tip__text" role="tooltip">Работы</span></a></li>
+            <li><a class="tip social" href="#contact" aria-label="Собрать бриф"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5Z M12 3.5v3h3 M7.5 10h5 M7.5 13h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tip__text" role="tooltip">Собрать бриф</span></a></li>
+          </ul>
+        </div>
+
+        <a class="now" href="work/wedding/" data-open="wedding">
+          <span class="now__thumb" aria-hidden="true"><span>А</span><span>Т</span></span>
+          <span class="now__text">
+            <span class="now__label">Сейчас в работе</span>
+            <span class="now__title">Приглашение Анны и Тимура</span>
+          </span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </a>
+      </article>
+      <a class="scroll-hint" href="#work">Листайте к работам</a>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="work-title">Сайты внутри сайта</h2>
+          <p class="lead">Каждая карточка является живым мини-сайтом. Откройте его прямо здесь.</p>
+        </header>
+
+        <ul class="sites" role="list">
+          <li class="site reveal" data-site="wedding">
+            <div class="site__frame"><iframe src="work/wedding/" title="Мини-сайт: приглашение Анны и Тимура" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+            <div class="site__meta">
+              <h3>Анна и Тимур</h3>
+              <p>Свадебное приглашение: таймер, программа дня, анкета гостя.</p>
+              <div class="site__acts"><button class="btn btn--primary btn--sm" type="button" data-open="wedding">Открыть здесь</button><a class="link" href="work/wedding/" target="_blank" rel="noopener">В новой вкладке</a></div>
+            </div>
+          </li>
+          <li class="site reveal" data-site="company">
+            <div class="site__frame"><iframe src="work/company/" title="Мини-сайт: Ладога Логистик" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+            <div class="site__meta">
+              <h3>Ладога Логистик</h3>
+              <p>Сайт компании: услуги во вкладках, этапы заказа, заявка.</p>
+              <div class="site__acts"><button class="btn btn--primary btn--sm" type="button" data-open="company">Открыть здесь</button><a class="link" href="work/company/" target="_blank" rel="noopener">В новой вкладке</a></div>
+            </div>
+          </li>
+          <li class="site reveal" data-site="cafe">
+            <div class="site__frame"><iframe src="work/cafe/" title="Мини-сайт: кофейня Зерно" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+            <div class="site__meta">
+              <h3>Кофейня «Зерно»</h3>
+              <p>Лендинг: меню по вкладкам, часы работы, адрес.</p>
+              <div class="site__acts"><button class="btn btn--primary btn--sm" type="button" data-open="cafe">Открыть здесь</button><a class="link" href="work/cafe/" target="_blank" rel="noopener">В новой вкладке</a></div>
+            </div>
+          </li>
+          <li class="site reveal" data-site="bio">
+            <div class="site__frame"><iframe src="work/bio/" title="Мини-сайт: био-страница Миры Лис" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+            <div class="site__meta">
+              <h3>Мира Лис</h3>
+              <p>Био-страница иллюстратора: ссылки, работы, заказ.</p>
+              <div class="site__acts"><button class="btn btn--primary btn--sm" type="button" data-open="bio">Открыть здесь</button><a class="link" href="work/bio/" target="_blank" rel="noopener">В новой вкладке</a></div>
+            </div>
+          </li>
+        </ul>
+        <p class="note reveal">Все проекты являются концептами.</p>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title" class="reveal">Что я делаю</h2>
+        <ul class="offer" role="list">
+          <li class="reveal"><h3>Приглашения</h3><p>Свадьба, юбилей, день рождения. Таймер, программа, анкета гостей.</p></li>
+          <li class="reveal"><h3>Сайты компаний</h3><p>Услуги, о компании, контакты и заявки.</p></li>
+          <li class="reveal"><h3>Лендинги</h3><p>Одна страница под товар, событие или акцию.</p></li>
+          <li class="reveal"><h3>Био-страницы</h3><p>Все ваши ссылки на одной странице со своим дизайном.</p></li>
+          <li class="reveal"><h3>Доработка</h3><p>Ускорю, адаптирую под телефон, добавлю анимации.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="process-title">Как я работаю</h2>
+          <p class="lead">Любая реализация. Стоимость зависит от ваших требований.</p>
+        </header>
+        <div class="route reveal" data-route>
+          <svg class="route__line" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M125 150 L375 60 L625 130 L875 40" pathLength="1"/></svg>
+          <ol class="route__steps" role="list">
+            <li><span class="route__star" aria-hidden="true"></span><h3>Бриф</h3><p>Вы пишете, что нужно. Я задаю вопросы и называю стоимость.</p></li>
+            <li><span class="route__star" aria-hidden="true"></span><h3>Дизайн</h3><p>Цвета, шрифты и первый экран под ваш повод.</p></li>
+            <li><span class="route__star" aria-hidden="true"></span><h3>Вёрстка</h3><p>Начинаю с телефона, добавляю анимации.</p></li>
+            <li><span class="route__star" aria-hidden="true"></span><h3>Запуск</h3><p>Домен, ссылка, правки после запуска.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <h2 id="faq-title" class="reveal">Вопросы</h2>
+        <div class="faq__list reveal">
+          <details name="faq"><summary>Сколько стоит сайт?</summary><p>Зависит от ваших требований. После брифа назову точную сумму и срок.</p></details>
+          <details name="faq"><summary>Можно на другом языке?</summary><p>Да. Сделаю версию на английском или любом другом языке, с переключателем.</p></details>
+          <details name="faq"><summary>Что нужно от меня?</summary><p>Тексты, фото и пожелания. Если чего-то нет, помогу собрать.</p></details>
+          <details name="faq"><summary>Где будет жить сайт?</summary><p>На вашем домене или бесплатно на GitHub Pages. Всё настрою сам.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__main reveal">
+          <h2 id="contact-title">Расскажите, что нужно</h2>
+          <a class="handle" href="https://t.me/wsakito" target="_blank" rel="noopener">@wsakito</a>
+          <p class="lead">Отвечу в Telegram и предложу решение.</p>
+        </div>
+        <form class="brief reveal" data-brief aria-label="Короткий бриф">
+          <fieldset>
+            <legend>Какой сайт нужен?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="kind" value="свадебное приглашение" checked><span>Приглашение</span></label>
+              <label class="chip"><input type="radio" name="kind" value="сайт компании"><span>Сайт компании</span></label>
+              <label class="chip"><input type="radio" name="kind" value="лендинг"><span>Лендинг</span></label>
+              <label class="chip"><input type="radio" name="kind" value="био-страница"><span>Био-страница</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Что должно быть?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="need" value="анимации" checked><span>Анимации</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="форма или анкета"><span>Форма</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="карта"><span>Карта</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="английская версия"><span>English</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="свой домен"><span>Домен</span></label>
+            </div>
+          </fieldset>
+          <div class="brief__out">
+            <p class="brief__text" data-brief-text aria-live="polite">Нужно: свадебное приглашение. Внутри: анимации.</p>
+            <button class="btn btn--primary" type="button" data-brief-send>Скопировать и написать</button>
+            <p class="brief__status" data-brief-status aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__line">Сайт сделан вручную</p>
+    <a class="footer__handle" href="https://t.me/wsakito" target="_blank" rel="noopener">@wsakito</a>
+    <p class="footer__copy">Sakito, 2026</p>
+  </footer>
+
+  <dialog class="viewer" data-viewer aria-labelledby="viewer-title">
+    <div class="viewer__bar">
+      <h2 class="viewer__title" id="viewer-title">Мини-сайт</h2>
+      <div class="seg" role="radiogroup" aria-label="Размер экрана" data-device>
+        <span class="seg__thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" class="seg__btn" data-w="phone">Телефон</button>
+        <button type="button" role="radio" aria-checked="false" class="seg__btn" data-w="desk">Компьютер</button>
+      </div>
+      <a class="viewer__ext link" href="#" target="_blank" rel="noopener" data-viewer-ext>В новой вкладке</a>
+      <button class="viewer__close" type="button" data-viewer-close aria-label="Закрыть" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="viewer__stage" data-stage="phone"><iframe title="Мини-сайт" data-viewer-frame></iframe></div>
+  </dialog>
+
+  <script src="js/sky.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

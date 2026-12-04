@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мира Лис, иллюстратор</title>
+  <meta name="description" content="Био-страница иллюстратора Миры Лис. Демо-проект Sakito.">
+  <meta name="theme-color" content="#f4ece6">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Piazzolla:wght@500&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js'); if (self !== top) document.documentElement.classList.add('framed');</script>
+  <style>
+    /* Hallmark · demo: link-in-bio page for the Sakito portfolio · genre: playful · peach paper, ink, tomato and sea tiles · Piazzolla and Golos Text */
+    :root {
+      --c-bg: oklch(95% 0.02 50); --c-card: oklch(98.5% 0.008 60); --c-ink: oklch(24% 0.03 30); --c-ink-2: oklch(40% 0.03 30); --c-muted: oklch(50% 0.03 30);
+      --c-rule: oklch(86% 0.03 40); --c-tomato: oklch(54% 0.18 32); --c-sea: oklch(50% 0.09 210); --c-sun: oklch(85% 0.13 85); --c-moss: oklch(48% 0.08 140);
+      --c-on-dark: oklch(98% 0.01 60);
+      --f-d: "Piazzolla", Georgia, serif; --f-b: "Golos Text", system-ui, sans-serif; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100svh; background: var(--c-bg); color: var(--c-ink); font: 400 1rem/1.55 var(--f-b); -webkit-font-smoothing: antialiased; }
+    h1, h2 { margin: 0; font-family: var(--f-d); font-weight: 500; line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    :focus-visible { outline: 2px solid var(--c-tomato); outline-offset: 3px; }
+    .back { position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); z-index: 10; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-rule); background: var(--c-card); color: var(--c-ink); font-size: 0.875rem; text-decoration: none; transition: transform 120ms var(--ease), border-color 200ms var(--ease); }
+    .back:hover { border-color: var(--c-ink-2); }
+    .back:active { transform: scale(0.96); }
+    .framed .back { display: none; }
+
+    .page { width: min(100%, 480px); margin-inline: auto; padding: 88px max(20px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); display: grid; gap: 28px; }
+    .who { display: grid; justify-items: center; text-align: center; gap: 12px; }
+    .ava { position: relative; width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; background: var(--c-tomato); color: var(--c-on-dark); font: 500 2.5rem/1 var(--f-d); animation: pop 900ms var(--ease) both; }
+    .ava::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1.5px dashed var(--c-tomato); animation: spin 18s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pop { from { transform: scale(0.6); opacity: 0.001; } to { transform: none; opacity: 1; } }
+    .who h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
+    .who p { color: var(--c-ink-2); max-width: 30ch; }
+    .who > * { animation: up 800ms var(--ease) both; }
+    .who > :nth-child(2) { animation-delay: 120ms; } .who > :nth-child(3) { animation-delay: 220ms; }
+    @keyframes up { from { opacity: 0.001; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .links a { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 0 20px; border: 1.5px solid var(--c-ink); border-radius: 16px; background: var(--c-card); color: var(--c-ink); font-weight: 600; text-decoration: none; overflow: hidden; isolation: isolate; transition: transform 200ms var(--ease), color 300ms var(--ease); animation: up 700ms var(--ease) both; }
+    .links li:nth-child(1) a { animation-delay: 300ms; } .links li:nth-child(2) a { animation-delay: 380ms; } .links li:nth-child(3) a { animation-delay: 460ms; } .links li:nth-child(4) a { animation-delay: 540ms; }
+    .links a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c-ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 450ms var(--ease); }
+    .links a:hover { color: var(--c-on-dark); }
+    .links a:hover::before { transform: none; }
+    .links a:active { transform: scale(0.98); }
+    .links small { font-weight: 400; font-size: 0.8125rem; opacity: 0.7; }
+    .links .hot { background: var(--c-tomato); border-color: var(--c-tomato); color: var(--c-on-dark); }
+
+    .works h2 { font-size: 3.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .tile { aspect-ratio: 1; border-radius: 14px; display: flex; align-items: flex-end; padding: 8px; font-size: 0.75rem; font-weight: 600; color: var(--c-on-dark); transition: transform 300ms var(--ease); }
+    .tile:hover { transform: rotate(-3deg) scale(1.04); }
+    .t1 { background: radial-gradient(circle at 70% 30%, var(--c-sun) 0 22%, transparent 23%), var(--c-sea); }
+    .t2 { background: linear-gradient(160deg, var(--c-tomato) 0 50%, var(--c-sun) 50%); color: var(--c-ink); }
+    .t3 { background: radial-gradient(circle at 30% 70%, var(--c-moss) 0 35%, transparent 36%), var(--c-ink); }
+    .t4 { background: repeating-linear-gradient(45deg, var(--c-sun) 0 10px, var(--c-tomato) 10px 20px); color: var(--c-ink); }
+    .t5 { background: radial-gradient(circle at 50% 50%, var(--c-card) 0 20%, var(--c-sea) 21% 45%, var(--c-moss) 46%); color: var(--c-ink); }
+    .t6 { background: linear-gradient(0deg, var(--c-moss) 0 35%, var(--c-sun) 35% 40%, var(--c-sea) 40%); }
+    .js .tile { opacity: 0; transform: scale(0.85); }
+    .js .grid.is-in .tile { opacity: 1; transform: none; transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .js .grid.is-in .tile:nth-child(2) { transition-delay: 70ms; } .js .grid.is-in .tile:nth-child(3) { transition-delay: 140ms; } .js .grid.is-in .tile:nth-child(4) { transition-delay: 210ms; } .js .grid.is-in .tile:nth-child(5) { transition-delay: 280ms; } .js .grid.is-in .tile:nth-child(6) { transition-delay: 350ms; }
+    .js .grid.is-in .tile:hover { transform: rotate(-3deg) scale(1.04); transition-delay: 0ms; }
+
+    footer { text-align: center; font-size: 0.8125rem; color: var(--c-muted); }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-ink); transition: color 200ms var(--ease); }
+    footer a:hover { color: var(--c-tomato); }
+    footer a:active { opacity: 0.8; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .tile { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../" target="_top">К портфолио Sakito</a>
+  <main class="page">
+    <header class="who">
+      <div class="ava" aria-hidden="true">МЛ</div>
+      <h1>Мира Лис</h1>
+      <p>Рисую обложки, открытки и упаковку. Беру заказы на весну.</p>
+    </header>
+    <ul class="links" role="list">
+      <li><a class="hot" href="#works">Заказать иллюстрацию <small>сроки и цены</small></a></li>
+      <li><a href="#works">Портфолио <small>последние работы</small></a></li>
+      <li><a href="#works">Канал в Telegram <small>процесс и скетчи</small></a></li>
+      <li><a href="#works">Магазин принтов <small>A4 и A3</small></a></li>
+    </ul>
+    <section class="works" id="works" aria-labelledby="w-t">
+      <h2 id="w-t">Свежие работы</h2>
+      <div class="grid" data-grid>
+        <div class="tile t1">Море</div><div class="tile t2">Лето</div><div class="tile t3">Лес</div>
+        <div class="tile t4">Цирк</div><div class="tile t5">Пруд</div><div class="tile t6">Закат</div>
+      </div>
+    </section>
+    <footer>
+      <p>Демо. Сайт сделал <a href="../../" target="_top">Sakito</a>, <a href="https://t.me/wsakito" target="_blank" rel="noopener">@wsakito</a></p>
+    </footer>
+  </main>
+  <script>
+    const g = document.querySelector('[data-grid]');
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { g.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.2 }).observe(g);
+  </script>
+</body>
+</html>
