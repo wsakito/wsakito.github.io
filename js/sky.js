@@ -6,7 +6,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const css = getComputedStyle(document.documentElement);
   const star = css.getPropertyValue('--color-star').trim() || 'white';
-  let w = 0, h = 0, dpr = 1, stars = [], raf = 0, running = false;
+  let w = 0, h = 0, dpr = 1, stars = [], raf = 0, running = false, rings = [], avg = 0, lastBeat = 0;
   const pointer = { x: -9999, y: -9999, active: false };
   const LINK = () => Math.min(150, Math.max(90, w / 10));
 
@@ -28,13 +28,15 @@
   function draw(t) {
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = star; ctx.strokeStyle = star;
-    const link = LINK();
+    const L = window.sakitoLevel || 0;
+    const link = LINK() * (1 + L * 0.35);
+    ctx.shadowColor = star;
     for (let i = 0; i < stars.length; i++) {
       const a = stars[i];
       for (let j = i + 1; j < stars.length; j++) {
         const b = stars[j];
         const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
-        if (d < link) { ctx.globalAlpha = (1 - d / link) * 0.22; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        if (d < link) { ctx.globalAlpha = Math.min(0.6, (1 - d / link) * (0.22 + L * 0.45)); ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
       }
       if (pointer.active) {
         const d = Math.hypot(a.x - pointer.x, a.y - pointer.y);
@@ -42,13 +44,20 @@
       }
     }
     for (const s of stars) {
-      ctx.globalAlpha = 0.55 + Math.sin(t / 900 + s.tw) * 0.35;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = Math.min(1, 0.55 + Math.sin(t / 900 + s.tw) * 0.35 + L * 0.4);
+      ctx.shadowBlur = s.r > 1.5 ? 8 + L * 18 : 0;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * (1 + L * 0.9), 0, Math.PI * 2); ctx.fill();
     }
+    ctx.shadowBlur = 0;
+    rings = rings.filter((r) => r.a > 0.01);
+    for (const r of rings) { ctx.globalAlpha = r.a; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(w / 2, h / 2, r.r, 0, Math.PI * 2); ctx.stroke(); r.r += 6; r.a *= 0.955; }
     ctx.globalAlpha = 1;
   }
 
   function step(t) {
+    const L = window.sakitoLevel || 0;
+    avg += (L - avg) * 0.05;
+    if (L > 0.35 && L - avg > 0.12 && t - lastBeat > 380) { rings.push({ r: Math.min(w, h) * 0.18, a: 0.35 }); lastBeat = t; for (const s of stars) { const dx = s.x - w / 2, dy = s.y - h / 2, d = Math.hypot(dx, dy) || 1; s.vx += (dx / d) * 0.25; s.vy += (dy / d) * 0.25; } }
     for (const s of stars) {
       if (pointer.active) {
         const dx = pointer.x - s.x, dy = pointer.y - s.y, d = Math.hypot(dx, dy);

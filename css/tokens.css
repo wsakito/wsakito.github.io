@@ -17,9 +17,12 @@
   --color-accent: oklch(98% 0.004 260); --color-accent-ink: oklch(10% 0.005 260); --color-focus: oklch(98% 0.004 260);
   --color-glow: oklch(96% 0.003 260 / 0.07); --color-veil: oklch(9% 0.005 260 / 0.6); --color-veil-2: oklch(7% 0.005 260 / 0.86); --color-sink: oklch(0% 0 0 / 0.25);
   --color-halo: oklch(98% 0.004 260 / 0.08); --color-shine: oklch(98% 0.004 260 / 0.6); --color-viewer: oklch(5% 0.005 260 / 0.92); --color-backdrop: oklch(0% 0 0 / 0.6);
+  --color-glow-soft: oklch(98% 0.004 260 / 0.22); --color-glow-faint: oklch(98% 0.004 260 / 0.1); --color-glow-strong: oklch(98% 0.004 260 / 0.6); --color-track: oklch(96% 0.003 260 / 0.16);
+  --glow-text: 0 0 18px var(--color-glow-soft), 0 0 48px var(--color-glow-faint);
+  --glow-box: 0 0 0 1px var(--color-rule-2), 0 0 24px var(--color-glow-faint), 0 0 64px var(--color-glow-faint);
   --color-ok: oklch(80% 0.12 155);
-  --font-display: "EB Garamond", ui-serif, serif; --font-body: "Golos Text", ui-sans-serif, sans-serif; --font-outlier: var(--font-body);
+  --font-display: "Bona Nova", ui-serif, serif; --font-body: "Geologica", ui-sans-serif, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 18px; --radius-ctl: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 30px 80px -30px oklch(0% 0 0 / 0.9);
-  --tracking-display: -0.01em;
+  --tracking-display: -0.025em;
   --rail-w: 200px;
 }

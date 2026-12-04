@@ -1,3 +1,5 @@
 .hallmark/
 **/.hallmark/
 node_modules/
+# commercial track: publish only with rights to it
+assets/audio/
