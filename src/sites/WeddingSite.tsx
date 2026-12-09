@@ -131,7 +131,7 @@ const CHAPTERS = [
     place: 'Казань',
     title: 'Случайный столик у окна',
     text: 'Мы заказали один и тот же фильтр-кофе и проговорили четыре часа, пока за окном шёл первый октябрьский дождь.',
-    bg: 'radial-gradient(circle at 75% 25%, #e6bfa5 0%, #c88766 48%, #4d352a 100%)',
+    photo: './assets/images/wedding-ch1.jpg',
   },
   {
     num: '02',
@@ -139,7 +139,7 @@ const CHAPTERS = [
     place: 'Тбилиси',
     title: 'Утро на балконе в Сололаки',
     text: 'Тёплый ветер, персики с рынка и первое совместное путешествие, после которого всё встало на свои места.',
-    bg: 'radial-gradient(circle at 25% 30%, #d4dec9 0%, #8ea489 48%, #344434 100%)',
+    photo: './assets/images/wedding-ch2.jpg',
   },
   {
     num: '03',
@@ -147,7 +147,7 @@ const CHAPTERS = [
     place: 'Крыша у реки',
     title: '«Да» под вечерним небом',
     text: 'Никакого пафоса — только тихий закат над Казанью, два бокала и главное решение в жизни.',
-    bg: 'radial-gradient(circle at 60% 20%, #f1d9be 0%, #b97c5a 52%, #291e1a 100%)',
+    photo: './assets/images/wedding-ch3.jpg',
   },
   {
     num: '04',
@@ -155,7 +155,7 @@ const CHAPTERS = [
     place: 'Сад «Белый»',
     title: 'Наш день вместе с вами',
     text: 'Соберём самых близких в светлом шатре у пруда, чтобы танцевать до полуночи.',
-    bg: 'radial-gradient(circle at 50% 35%, #f5ece0 0%, #c9b59e 50%, #3d332a 100%)',
+    photo: './assets/images/wedding-garden.jpg',
   },
 ];
 
@@ -593,15 +593,20 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
               }`}
             >
               <div
-                className={`relative flex flex-col justify-between p-6 text-[#fff9f2] ${
-                  compact ? 'h-44' : 'col-span-5 min-h-[260px]'
+                className={`relative flex flex-col justify-between overflow-hidden bg-[#1e1713] p-6 text-[#fff9f2] ${
+                  compact ? 'h-56' : 'col-span-5 min-h-[290px]'
                 }`}
-                style={{ background: chapter.bg }}
               >
-                <span className="font-cormorant text-4xl italic opacity-90">
+                <img
+                  src={chapter.photo}
+                  alt={chapter.title}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#19130f]/85 via-[#19130f]/20 to-[#19130f]/45" />
+                <span className="relative z-10 font-cormorant text-4xl italic drop-shadow">
                   {chapter.num}
                 </span>
-                <div className="text-xs uppercase tracking-[0.2em] opacity-90">
+                <div className="relative z-10 text-xs font-medium uppercase tracking-[0.2em] text-[#f9efe2] drop-shadow">
                   {chapter.date} · {chapter.place}
                 </div>
               </div>

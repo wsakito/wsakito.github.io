@@ -117,27 +117,121 @@ interface MenuItem {
   id: string;
   name: string;
   price: number;
+  volume: string;
+  tag: string;
   desc: string;
+  photo: string;
+  supportsMilk?: boolean;
 }
 
 const MENU: Record<'coffee' | 'other' | 'food', MenuItem[]> = {
   coffee: [
-    { id: 'esp', name: 'Эспрессо', price: 160, desc: 'Бразилия и Эфиопия · шоколад и ягоды' },
-    { id: 'flat', name: 'Флэт уайт', price: 260, desc: 'Двойной эспрессо и шелковистое молоко, 250 мл' },
-    { id: 'raf', name: 'Раф лаванда', price: 320, desc: 'Сливки, домашний лавандовый сироп, 300 мл' },
-    { id: 'filter', name: 'Фильтр дня · Эфиопия', price: 220, desc: 'Бергамот, спелый персик, чёрный чай, 300 мл' },
+    {
+      id: 'esp',
+      name: 'Эспрессо',
+      price: 160,
+      volume: '60 мл',
+      tag: 'Классика',
+      desc: 'Бразилия и Эфиопия · тёмный шоколад и спелые ягоды',
+      photo: './assets/images/cafe-bar.jpg',
+    },
+    {
+      id: 'flat',
+      name: 'Флэт уайт',
+      price: 260,
+      volume: '250 мл',
+      tag: 'Хит',
+      desc: 'Двойной эспрессо и бархатная молочная текстура',
+      photo: './assets/images/menu-flatwhite.jpg',
+      supportsMilk: true,
+    },
+    {
+      id: 'raf',
+      name: 'Раф лаванда',
+      price: 320,
+      volume: '300 мл',
+      tag: 'Авторский',
+      desc: 'Нежные сливки и домашний сироп из крымской лаванды',
+      photo: './assets/images/menu-raf.jpg',
+      supportsMilk: true,
+    },
+    {
+      id: 'filter',
+      name: 'Фильтр дня · Эфиопия',
+      price: 220,
+      volume: '300 мл',
+      tag: 'V60',
+      desc: 'Бергамот, белый персик и чистый вкус чёрного чая',
+      photo: './assets/images/menu-filter.jpg',
+    },
   ],
   other: [
-    { id: 'cocoa', name: 'Какао', price: 240, desc: 'Бельгийский тёмный шоколад, 300 мл' },
-    { id: 'matcha', name: 'Матча латте', price: 310, desc: 'Церемониальная матча на овсяном молоке' },
-    { id: 'tea', name: 'Чай с облепихой', price: 210, desc: 'Свежая облепиха, мёд и розмарин' },
+    {
+      id: 'cocoa',
+      name: 'Какао',
+      price: 240,
+      volume: '300 мл',
+      tag: 'Тёплый',
+      desc: 'Тёмный бельгийский шоколад и густая пенка',
+      photo: './assets/images/menu-cocoa.jpg',
+      supportsMilk: true,
+    },
+    {
+      id: 'matcha',
+      name: 'Матча латте',
+      price: 310,
+      volume: '280 мл',
+      tag: 'Удзи',
+      desc: 'Церемониальная японская матча и мягкий травяной шлейф',
+      photo: './assets/images/menu-matcha.jpg',
+      supportsMilk: true,
+    },
+    {
+      id: 'tea',
+      name: 'Чай с облепихой',
+      price: 210,
+      volume: '450 мл',
+      tag: 'Чайник',
+      desc: 'Свежая ягода, цветочный мёд и веточка розмарина',
+      photo: './assets/images/menu-tea.jpg',
+    },
   ],
   food: [
-    { id: 'crois', name: 'Круассан', price: 180, desc: 'Сливочное масло · печём каждое утро в 8:00' },
-    { id: 'syr', name: 'Сырники', price: 340, desc: 'Со сметаной и домашним ягодным соусом' },
-    { id: 'brusk', name: 'Брускетта с лососем', price: 390, desc: 'Творожный сыр, хрустящий огурец, укроп' },
+    {
+      id: 'crois',
+      name: 'Круассан',
+      price: 180,
+      volume: '95 г',
+      tag: 'Из печи',
+      desc: 'Сливочное масло 82,5% · печём каждое утро в 8:00',
+      photo: './assets/images/menu-croissant.jpg',
+    },
+    {
+      id: 'syr',
+      name: 'Сырники',
+      price: 340,
+      volume: '220 г',
+      tag: 'Завтрак',
+      desc: 'Фермерский творог, сметана и ягодный соус',
+      photo: './assets/images/menu-syrniki.jpg',
+    },
+    {
+      id: 'brusk',
+      name: 'Брускетта с лососем',
+      price: 390,
+      volume: '180 г',
+      tag: 'Тартин',
+      desc: 'Сливочный сыр, хрустящий огурец и свежий укроп',
+      photo: './assets/images/menu-bruschetta.jpg',
+    },
   ],
 };
+
+const MILK_OPTIONS = [
+  { id: 'regular', label: 'Классическое', extra: 0 },
+  { id: 'oat', label: 'Овсяное +50 ₽', extra: 50 },
+  { id: 'coconut', label: 'Кокосовое +60 ₽', extra: 60 },
+] as const;
 
 const BEANS = [
   {
@@ -187,6 +281,7 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
   const roastP = useScrollProgress(roastRef, 'enter', !enable3D);
 
   const [tab, setTab] = useState<'coffee' | 'other' | 'food'>('coffee');
+  const [milk, setMilk] = useState<(typeof MILK_OPTIONS)[number]['id']>('regular');
   const [cart, setCart] = useState<Record<string, { name: string; price: number; qty: number }>>({});
   const [cartOpen, setCartOpen] = useState(false);
   const [pickup, setPickup] = useState('Через 10 минут');
@@ -460,61 +555,116 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
             ))}
           </div>
 
+          {tab !== 'food' && (
+            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] text-[#bda690]">Молоко:</span>
+              {MILK_OPTIONS.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setMilk(m.id)}
+                  className={`min-h-[32px] rounded-full border px-3 text-[11px] font-semibold transition ${
+                    milk === m.id
+                      ? 'border-[#e2a85c] bg-[#e2a85c]/20 text-[#ffe6c2]'
+                      : 'border-[#f5ebde]/12 bg-[#1d130e]/70 text-[#bfa790] hover:text-white'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          )}
+
           <AnimatePresence mode="wait">
             <motion.ul
               key={tab}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className={`mt-6 grid gap-3 ${compact ? 'grid-cols-1' : 'grid-cols-2'}`}
+              className={`mt-6 grid gap-4 ${compact ? 'grid-cols-1' : 'grid-cols-2'}`}
             >
               {MENU[tab].map((item) => {
-                const qty = cart[item.id]?.qty ?? 0;
+                const milkMeta = MILK_OPTIONS.find((m) => m.id === milk) ?? MILK_OPTIONS[0];
+                const extra = item.supportsMilk ? milkMeta.extra : 0;
+                const finalPrice = item.price + extra;
+                const cartKey = item.supportsMilk && milk !== 'regular' ? `${item.id}-${milk}` : item.id;
+                const cartName =
+                  item.supportsMilk && milk !== 'regular'
+                    ? `${item.name} (${milkMeta.label.split(' ')[0].toLowerCase()})`
+                    : item.name;
+                const qty = cart[cartKey]?.qty ?? 0;
+
                 return (
                   <li
                     key={item.id}
-                    className="flex items-center justify-between gap-4 rounded-2xl border border-[#f5ebde]/10 bg-[#1d130e]/75 p-4 transition hover:border-[#e2a85c]/40"
+                    className="group overflow-hidden rounded-3xl border border-[#f5ebde]/12 bg-[#1a110c] shadow-lg transition hover:border-[#e2a85c]/45"
                   >
-                    <div className="min-w-0">
-                      <h3 className="font-alegreya text-2xl font-bold leading-tight text-[#fff5e8]">
-                        {item.name}
-                      </h3>
-                      <p className="mt-1 text-xs text-[#bda690]">{item.desc}</p>
-                      <div className="mt-2 font-alegreya text-xl font-bold text-[#e2a85c]">
-                        {item.price} ₽
+                    {/* Rich Full-Bleed Drink / Food Photo */}
+                    <div className="relative h-44 w-full overflow-hidden bg-[#120b08] sm:h-48">
+                      <img
+                        src={item.photo}
+                        alt={item.name}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1a110c] via-[#1a110c]/20 to-black/30" />
+
+                      <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+                        <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#f7dec0] backdrop-blur-md">
+                          {item.tag}
+                        </span>
+                        <span className="rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-[#e9d7c3] backdrop-blur-md">
+                          {item.volume}
+                        </span>
+                      </div>
+
+                      <div className="absolute bottom-2.5 left-4 right-4 flex items-end justify-between gap-2">
+                        <h3 className="font-alegreya text-2xl font-bold leading-none text-[#fff6ea] drop-shadow sm:text-[1.7rem]">
+                          {item.name}
+                        </h3>
+                        <span className="shrink-0 rounded-full bg-[#e2a85c] px-3 py-1 font-alegreya text-base font-bold text-[#22150e] shadow">
+                          {finalPrice} ₽
+                        </span>
                       </div>
                     </div>
 
-                    {qty > 0 ? (
-                      <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#e2a85c]/50 bg-[#e2a85c]/15 p-1">
+                    {/* Description + Interactive Add/Qty Bar */}
+                    <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+                      <p className="text-xs leading-relaxed text-[#cbb6a0]">
+                        {item.desc}
+                      </p>
+
+                      {qty > 0 ? (
+                        <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#e2a85c]/50 bg-[#e2a85c]/15 p-1">
+                          <button
+                            type="button"
+                            onClick={() => changeQty(cartKey, -1)}
+                            aria-label="Убрать"
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2b1c15] text-[#f5ebde]"
+                          >
+                            <Minus className="h-3.5 w-3.5" />
+                          </button>
+                          <span className="w-5 text-center text-xs font-bold">{qty}</span>
+                          <button
+                            type="button"
+                            onClick={() => addItem(cartKey, cartName, finalPrice)}
+                            aria-label="Добавить"
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e2a85c] text-[#22150e]"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ) : (
                         <button
                           type="button"
-                          onClick={() => changeQty(item.id, -1)}
-                          aria-label="Убрать"
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2b1c15] text-[#f5ebde]"
-                        >
-                          <Minus className="h-3.5 w-3.5" />
-                        </button>
-                        <span className="w-5 text-center text-xs font-bold">{qty}</span>
-                        <button
-                          type="button"
-                          onClick={() => addItem(item.id, item.name, item.price)}
-                          aria-label="Добавить"
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e2a85c] text-[#22150e]"
+                          onClick={() => addItem(cartKey, cartName, finalPrice)}
+                          aria-label={`Добавить ${item.name}`}
+                          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e2a85c]/40 bg-[#e2a85c]/10 px-3.5 text-xs font-bold text-[#f4c686] transition hover:bg-[#e2a85c] hover:text-[#22150e] active:scale-95"
                         >
                           <Plus className="h-3.5 w-3.5" />
+                          В заказ
                         </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => addItem(item.id, item.name, item.price)}
-                        aria-label={`Добавить ${item.name}`}
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#f5ebde]/15 bg-white/[0.04] text-[#e2a85c] transition hover:bg-[#e2a85c] hover:text-[#22150e] active:scale-90"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
-                    )}
+                      )}
+                    </div>
                   </li>
                 );
               })}
