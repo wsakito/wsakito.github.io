@@ -14,6 +14,7 @@ import {
   Music,
 } from 'lucide-react';
 import { WebGLErrorBoundary } from '../components/three/WebGLErrorBoundary';
+import { useScopedScroll, useScrollProgress } from '../hooks/useSiteScroll';
 
 export interface InnerSiteProps {
   compact?: boolean;
@@ -22,7 +23,7 @@ export interface InnerSiteProps {
   enable3D?: boolean;
 }
 
-function WeddingSculpture() {
+function WeddingSculpture({ zoomRef }: { zoomRef: React.MutableRefObject<number> }) {
   const groupRef = useRef<THREE.Group>(null);
   const ringARef = useRef<THREE.Mesh>(null);
   const ringBRef = useRef<THREE.Mesh>(null);
@@ -30,19 +31,22 @@ function WeddingSculpture() {
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
+    const z = zoomRef.current;
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.damp(
         groupRef.current.rotation.y,
-        t * 0.24 + state.pointer.x * 0.7,
+        t * 0.24 + state.pointer.x * 0.7 + z * 1.4,
         3,
         delta
       );
       groupRef.current.rotation.x = THREE.MathUtils.damp(
         groupRef.current.rotation.x,
-        0.16 - state.pointer.y * 0.45,
+        0.16 - state.pointer.y * 0.45 + z * 0.25,
         3,
         delta
       );
+      const s = 1 + z * 0.28;
+      groupRef.current.scale.setScalar(THREE.MathUtils.damp(groupRef.current.scale.x, s, 4, delta));
     }
     if (ringARef.current) {
       ringARef.current.rotation.z = Math.sin(t * 0.7) * 0.12 + 0.42;
@@ -58,7 +62,6 @@ function WeddingSculpture() {
   return (
     <group ref={groupRef}>
       <Float speed={1.7} rotationIntensity={0.22} floatIntensity={0.42}>
-        {/* Brushed Champagne Gold Band */}
         <mesh ref={ringARef} position={[-0.46, 0.08, 0]} rotation={[0.45, 0.35, 0.4]}>
           <torusGeometry args={[0.92, 0.11, 32, 96]} />
           <meshPhysicalMaterial
@@ -69,7 +72,6 @@ function WeddingSculpture() {
           />
         </mesh>
 
-        {/* Warm Rose Gold Band */}
         <mesh ref={ringBRef} position={[0.46, -0.06, 0.06]} rotation={[-0.5, -0.35, -0.4]}>
           <torusGeometry args={[0.92, 0.11, 32, 96]} />
           <meshPhysicalMaterial
@@ -80,7 +82,6 @@ function WeddingSculpture() {
           />
         </mesh>
 
-        {/* Crystal Solitaire */}
         <mesh position={[-0.96, 0.86, 0.28]} rotation={[0.3, 0.6, 0.2]}>
           <octahedronGeometry args={[0.17, 0]} />
           <meshPhysicalMaterial
@@ -93,7 +94,6 @@ function WeddingSculpture() {
           />
         </mesh>
 
-        {/* Orbiting Freshwater Pearls */}
         <group ref={pearlRef}>
           {(
             [
@@ -115,7 +115,6 @@ function WeddingSculpture() {
           ))}
         </group>
 
-        {/* Hairline Gold Halo */}
         <mesh rotation={[Math.PI / 2.2, 0.22, 0]}>
           <torusGeometry args={[1.76, 0.009, 12, 96]} />
           <meshBasicMaterial color="#b98768" transparent opacity={0.42} />
@@ -208,6 +207,12 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
   onBackToPortfolio,
   enable3D = true,
 }) => {
+  const { rootRef, scrollToSection } = useScopedScroll();
+  const curtainRef = useRef<HTMLDivElement>(null);
+  const curtainProgress = useScrollProgress(curtainRef, 'sticky', !enable3D);
+  const zoomRef = useRef(0);
+  zoomRef.current = curtainProgress;
+
   const targetTs = useMemo(() => new Date('2027-09-12T15:00:00+03:00').getTime(), []);
   const [timeLeft, setTimeLeft] = useState({ d: 0, h: 0, m: 0, s: 0 });
   const [sealOpened, setSealOpened] = useState(false);
@@ -284,8 +289,16 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
   const firstName = guestName.trim().split(' ')[0] || 'Гость';
   const chapter = CHAPTERS[chapterIdx];
 
+  // Smoothly eased curtain progress (0..1)
+  const p = curtainProgress;
+  const doorShift = Math.min(108, p * 125);
+  const sealOpacity = Math.max(0, 1 - p * 2.4);
+  const ringScale = 0.72 + p * 0.42;
+  const photoScale = 1.22 - p * 0.2;
+
   return (
     <div
+      ref={rootRef}
       className="min-h-full w-full bg-[#f5efe6] text-[#231b16] font-manrope selection:bg-[#e5c5b4]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
@@ -302,11 +315,11 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
 
       {/* EDITORIAL COUTURE ARCH HERO */}
       <header
+        data-sec="top"
         className={`relative overflow-hidden border-b border-[#e2d6c6] ${
           compact ? 'px-5 pb-12 pt-8' : 'px-8 pb-20 pt-14 lg:px-14'
         }`}
       >
-        {/* Top couture folio line */}
         <div className="mx-auto flex max-w-5xl items-center justify-between border-b border-[#dfd3c3] pb-3 text-[11px] uppercase tracking-[0.22em] text-[#7a685b]">
           <span>XII · IX · MMXXVII</span>
           <span>Казань</span>
@@ -319,7 +332,6 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
               : 'grid grid-cols-12 items-center gap-12'
           }`}
         >
-          {/* Sculptural Arch with 3D Rings */}
           <div
             className={`relative ${
               compact ? 'w-full max-w-[300px]' : 'order-2 col-span-6'
@@ -341,7 +353,7 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
                     <directionalLight position={[4, 6, 5]} intensity={2.1} color="#fff5e6" />
                     <pointLight position={[-4, -2, 3]} intensity={1.1} color="#e2b49a" />
                     <Environment preset="sunset" environmentIntensity={0.65} />
-                    <WeddingSculpture />
+                    <WeddingSculpture zoomRef={zoomRef} />
                     <Sparkles
                       count={22}
                       scale={[4, 3.2, 2]}
@@ -353,18 +365,16 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
                   </Canvas>
                 </WebGLErrorBoundary>
               ) : (
-                <div className="flex h-full items-center justify-center">
-                  <div className="relative h-32 w-32">
-                    <div className="absolute inset-0 rounded-full border-2 border-[#c88d68]/65" />
-                    <div className="absolute inset-4 rounded-full border border-[#8aa188]/70" />
-                    <div className="absolute inset-0 flex items-center justify-center font-cormorant text-2xl italic text-[#7a5d4b]">
-                      А&amp;Т
-                    </div>
-                  </div>
+                <div className="relative h-full w-full">
+                  <img
+                    src="./assets/images/wedding-garden.jpg"
+                    alt="Сад Белый"
+                    className="h-full w-full object-cover opacity-85"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#231b16]/45 via-transparent to-transparent" />
                 </div>
               )}
 
-              {/* Interactive Wax Seal Button */}
               <button
                 type="button"
                 onClick={() => setSealOpened((v) => !v)}
@@ -392,7 +402,6 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
             </AnimatePresence>
           </div>
 
-          {/* Editorial Title Column */}
           <div className={compact ? 'mt-7' : 'order-1 col-span-6 text-left'}>
             <p className="font-cormorant text-lg italic text-[#9e5c40]">
               Приглашаем разделить наш день
@@ -418,12 +427,13 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
                 compact ? 'justify-center' : 'justify-start'
               }`}
             >
-              <a
-                href="#wedding-rsvp"
+              <button
+                type="button"
+                onClick={() => scrollToSection('rsvp')}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#231b16] px-6 text-sm font-medium text-[#faf5ee] transition hover:bg-[#b55f40] active:scale-95"
               >
                 Подтвердить участие
-              </a>
+              </button>
               <button
                 type="button"
                 onClick={downloadIcs}
@@ -437,19 +447,118 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
         </div>
       </header>
 
+      {/* SCROLL-OPENING INVITATION CURTAIN + APPROACHING RING */}
+      {enable3D && (
+        <section
+          ref={curtainRef}
+          className="relative"
+          style={{ height: compact ? '150vh' : '165vh' }}
+        >
+          <div className="sticky top-0 flex h-[92vh] max-h-[760px] w-full items-center justify-center overflow-hidden bg-[#1a1512]">
+            {/* Photorealistic Garden Reveal behind the curtains */}
+            <img
+              src="./assets/images/wedding-garden.jpg"
+              alt="Сад Белый на закате"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{
+                transform: `scale(${photoScale.toFixed(3)})`,
+                opacity: 0.45 + p * 0.55,
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1512]/55 via-[#1a1512]/35 to-[#1a1512]/75" />
+
+            {/* Approaching Golden Ring Medallion & Inner Card */}
+            <div
+              className="relative z-10 mx-auto max-w-md px-7 text-center text-[#faf4eb]"
+              style={{
+                transform: `scale(${ringScale.toFixed(3)}) translateY(${((1 - p) * 24).toFixed(1)}px)`,
+                opacity: Math.min(1, 0.25 + p * 1.15),
+              }}
+            >
+              <div className="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#e7c391]/85 bg-black/25 shadow-[0_0_50px_rgba(231,195,145,0.4)] backdrop-blur-md">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#f2d8b3]/70">
+                  <span className="font-cormorant text-2xl italic text-[#f8e4c7]">А&amp;Т</span>
+                </div>
+              </div>
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#e7c391]">
+                Открытка раскрыта
+              </p>
+              <h2 className="mt-2 font-cormorant text-3xl font-normal leading-tight sm:text-5xl">
+                Ждём вас в саду у воды
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#f2e7d9]/90">
+                Сбор гостей в 15:00 · ужин под тёплыми огнями, живая музыка и вечерний танец у пруда.
+              </p>
+              <button
+                type="button"
+                onClick={() => scrollToSection('rsvp')}
+                className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-[#f5efe6] px-6 text-xs font-semibold text-[#1f1712] shadow-lg transition hover:bg-white"
+              >
+                Перейти к анкете гостя
+              </button>
+            </div>
+
+            {/* LEFT ENVELOPE CURTAIN DOOR */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/2 border-r border-[#d5c6b2] bg-[#efe7db] shadow-2xl"
+              style={{
+                transform: `translate3d(-${doorShift.toFixed(2)}%, 0, 0)`,
+              }}
+            >
+              <div className="flex h-full flex-col justify-between p-6 text-right opacity-70">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#7a685b]">
+                  Приглашение
+                </span>
+                <span className="font-cormorant text-5xl italic text-[#c4b19b]">А</span>
+              </div>
+            </div>
+
+            {/* RIGHT ENVELOPE CURTAIN DOOR */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-20 w-1/2 border-l border-[#d5c6b2] bg-[#efe7db] shadow-2xl"
+              style={{
+                transform: `translate3d(${doorShift.toFixed(2)}%, 0, 0)`,
+              }}
+            >
+              <div className="flex h-full flex-col justify-between p-6 text-left opacity-70">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#7a685b]">
+                  12 · 09 · 2027
+                </span>
+                <span className="font-cormorant text-5xl italic text-[#c4b19b]">Т</span>
+              </div>
+            </div>
+
+            {/* CENTER PARTING WAX SEAL */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 z-30 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-[#d99d7e] bg-[#b55f40] text-[#fdf7f0] shadow-2xl"
+              style={{
+                opacity: sealOpacity,
+                transform: `translate(-50%, -50%) scale(${(1 + p * 0.35).toFixed(2)}) rotate(${(p * 45).toFixed(1)}deg)`,
+              }}
+            >
+              <span className="font-cormorant text-2xl italic">А&amp;Т</span>
+              <span className="text-[9px] uppercase tracking-widest opacity-85">
+                Листайте
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* INTERACTIVE STORY CHAPTERS */}
-      <section className={compact ? 'px-5 py-11' : 'px-8 py-18 lg:px-14'}>
+      <section data-sec="story" className={compact ? 'px-5 py-11' : 'px-8 py-18 lg:px-14'}>
         <div className="mx-auto max-w-5xl">
           <div className="flex items-end justify-between gap-4">
-            <div>
-              <h2
-                className={`font-cormorant font-normal text-[#1f1712] ${
-                  compact ? 'text-4xl' : 'text-5xl'
-                }`}
-              >
-                Четыре главы
-              </h2>
-            </div>
+            <h2
+              className={`font-cormorant font-normal text-[#1f1712] ${
+                compact ? 'text-4xl' : 'text-5xl'
+              }`}
+            >
+              Четыре главы
+            </h2>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -556,8 +665,8 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
         </div>
       </section>
 
-      {/* PROGRAMME & LOCATIONS */}
-      <section className={compact ? 'px-5 py-11' : 'px-8 py-18 lg:px-14'}>
+      {/* PROGRAMME & PHOTO-BACKED LOCATIONS */}
+      <section data-sec="schedule" className={compact ? 'px-5 py-11' : 'px-8 py-18 lg:px-14'}>
         <div
           className={`mx-auto max-w-5xl grid gap-10 ${
             compact ? 'grid-cols-1' : 'grid-cols-12'
@@ -596,52 +705,66 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
                 addr: 'Казань, ул. Ахунова, 2',
                 note: '15:00 · Главный вход',
                 map: 'https://yandex.ru/maps/?text=Казань%20ул.%20Ахунова%202',
+                photo: '',
               },
               {
                 name: 'Сад «Белый»',
                 addr: 'Пригород Казани, трансфер от дворца',
                 note: '17:00 · Светлый шатёр у пруда',
                 map: 'https://yandex.ru/maps/?text=Казань%20Сад%20Белый',
+                photo: './assets/images/wedding-garden.jpg',
               },
             ].map((loc) => (
               <div
                 key={loc.name}
-                className="rounded-3xl bg-[#201b18] p-5 text-[#f7f1e8]"
+                className="relative overflow-hidden rounded-3xl bg-[#201b18] p-5 text-[#f7f1e8]"
               >
-                <div className="text-[11px] uppercase tracking-widest text-[#b9c9b6]">
-                  {loc.note}
-                </div>
-                <h3 className="mt-1 font-cormorant text-3xl font-normal">{loc.name}</h3>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-[#cfc4b7]">
-                  <MapPin className="h-3.5 w-3.5 text-[#d98e70]" />
-                  {loc.addr}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <a
-                    href={loc.map}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center rounded-full bg-[#f7f1e8] px-4 text-xs font-semibold text-[#201b18]"
-                  >
-                    На карте
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => copyAddress(loc.name, loc.addr)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/20 px-4 text-xs font-medium text-[#f7f1e8]"
-                  >
-                    {copiedPlace === loc.name ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-[#a7d4a5]" />
-                        Скопировано
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        Адрес
-                      </>
-                    )}
-                  </button>
+                {loc.photo && (
+                  <>
+                    <img
+                      src={loc.photo}
+                      alt={loc.name}
+                      className="absolute inset-0 h-full w-full object-cover opacity-35"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#191411] via-[#191411]/70 to-[#191411]/50" />
+                  </>
+                )}
+                <div className="relative z-10">
+                  <div className="text-[11px] uppercase tracking-widest text-[#b9c9b6]">
+                    {loc.note}
+                  </div>
+                  <h3 className="mt-1 font-cormorant text-3xl font-normal">{loc.name}</h3>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[#e0d5c8]">
+                    <MapPin className="h-3.5 w-3.5 text-[#d98e70]" />
+                    {loc.addr}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <a
+                      href={loc.map}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center rounded-full bg-[#f7f1e8] px-4 text-xs font-semibold text-[#201b18]"
+                    >
+                      На карте
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => copyAddress(loc.name, loc.addr)}
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/25 bg-black/25 px-4 text-xs font-medium text-[#f7f1e8] backdrop-blur-sm"
+                    >
+                      {copiedPlace === loc.name ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#a7d4a5]" />
+                          Скопировано
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          Адрес
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -690,20 +813,18 @@ export const WeddingSite: React.FC<InnerSiteProps> = ({
             })}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dfd2c0] bg-[#fcf9f4] p-4">
-            <div className="text-sm text-[#4e3f35]">
-              <strong className="font-semibold text-[#1f1712]">
-                {activeSwatch.name} · {activeSwatch.fabric}:
-              </strong>{' '}
-              {activeSwatch.note}
-            </div>
+          <div className="mt-4 rounded-2xl border border-[#dfd2c0] bg-[#fcf9f4] p-4 text-sm text-[#4e3f35]">
+            <strong className="font-semibold text-[#1f1712]">
+              {activeSwatch.name} · {activeSwatch.fabric}:
+            </strong>{' '}
+            {activeSwatch.note}
           </div>
         </div>
       </section>
 
       {/* RSVP & GOLDEN INVITATION PASS */}
       <section
-        id="wedding-rsvp"
+        data-sec="rsvp"
         className={`bg-[#ebe2d5] ${compact ? 'px-5 py-12' : 'px-8 py-18 lg:px-14'}`}
       >
         <div className="mx-auto max-w-3xl">

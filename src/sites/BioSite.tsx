@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { WebGLErrorBoundary } from '../components/three/WebGLErrorBoundary';
+import { useScopedScroll, useScrollProgress } from '../hooks/useSiteScroll';
 import type { InnerSiteProps } from './WeddingSite';
 
 function ArtStudioSculpture() {
@@ -43,7 +44,6 @@ function ArtStudioSculpture() {
   return (
     <group ref={groupRef}>
       <Float speed={2} rotationIntensity={0.32} floatIntensity={0.42}>
-        {/* Glossy Vermilion Ceramic Knot */}
         <mesh ref={knotRef} scale={0.76}>
           <torusKnotGeometry args={[0.9, 0.27, 128, 24]} />
           <meshPhysicalMaterial
@@ -56,7 +56,6 @@ function ArtStudioSculpture() {
           />
         </mesh>
 
-        {/* Ultramarine Glass Orbital Ring */}
         <mesh ref={ringRef} rotation={[1.1, 0.35, 0]}>
           <torusGeometry args={[1.42, 0.085, 24, 96]} />
           <meshPhysicalMaterial
@@ -68,13 +67,11 @@ function ArtStudioSculpture() {
           />
         </mesh>
 
-        {/* Acid Pistachio Sphere */}
         <mesh position={[-1.3, 0.75, 0.4]}>
           <sphereGeometry args={[0.26, 28, 28]} />
           <meshPhysicalMaterial color="#c7e649" roughness={0.18} clearcoat={0.95} />
         </mesh>
 
-        {/* Ink Chrome Cube */}
         <mesh position={[1.28, -0.62, 0.35]} rotation={[0.5, 0.6, 0.2]}>
           <boxGeometry args={[0.38, 0.38, 0.38]} />
           <meshStandardMaterial color="#181615" roughness={0.2} metalness={0.75} />
@@ -226,6 +223,10 @@ export const BioSite: React.FC<InnerSiteProps> = ({
   onBackToPortfolio,
   enable3D = true,
 }) => {
+  const { rootRef, scrollToSection } = useScopedScroll();
+  const studioRef = useRef<HTMLDivElement>(null);
+  const studioP = useScrollProgress(studioRef, 'enter', !enable3D);
+
   const [category, setCategory] = useState<Category>('all');
   const [selectedPrint, setSelectedPrint] = useState<PrintItem | null>(null);
   const [size, setSize] = useState<PrintSize>('A3');
@@ -278,14 +279,18 @@ export const BioSite: React.FC<InnerSiteProps> = ({
       ? 'от 22 000 ₽ · 7 дней'
       : 'от 45 000 ₽ · 14 дней';
 
+  const tiltAngle = (1 - studioP) * 9;
+  const studioScale = 0.91 + studioP * 0.09;
+
   return (
     <div
+      ref={rootRef}
       className="min-h-full w-full bg-[#f5efe8] text-[#141210] font-golos selection:bg-[#c7e649] selection:text-[#141210]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       {/* TOP GALLERY HEADER */}
       <header
-        className="sticky top-0 z-30 border-b border-[#141210]/12 bg-[#f5efe8]/90 backdrop-blur-xl"
+        className="sticky top-0 z-30 border-b border-[#141210]/12 bg-[#f5efe8]/92 backdrop-blur-xl"
         style={{ paddingTop: standalone ? 'env(safe-area-inset-top)' : undefined }}
       >
         <div
@@ -352,7 +357,7 @@ export const BioSite: React.FC<InnerSiteProps> = ({
               </div>
               <h1
                 className={`mt-4 font-display font-medium leading-[0.96] tracking-[-0.04em] text-[#141210] ${
-                  compact ? 'text-[2.3rem]' : 'text-5xl'
+                  compact ? 'text-[2.2rem]' : 'text-5xl'
                 }`}
               >
                 Магазин принтов и графика
@@ -363,13 +368,14 @@ export const BioSite: React.FC<InnerSiteProps> = ({
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <a
-                href="#mira-catalog"
+              <button
+                type="button"
+                onClick={() => scrollToSection('catalog')}
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#e13b22] px-5 text-xs font-bold text-white transition hover:bg-[#141210]"
               >
                 Смотреть тираж
                 <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -383,7 +389,6 @@ export const BioSite: React.FC<InnerSiteProps> = ({
             </div>
           </div>
 
-          {/* 3D Kinetic Art Object Stage */}
           <div
             className={`relative bg-[#141210] ${
               compact ? 'h-56 border-t border-[#141210]' : 'col-span-5 min-h-[310px]'
@@ -404,22 +409,71 @@ export const BioSite: React.FC<InnerSiteProps> = ({
                 </Canvas>
               </WebGLErrorBoundary>
             ) : (
-              <div className="flex h-full items-center justify-center gap-3 p-6">
-                <div className="h-20 w-20 rounded-full bg-[#e13b22]" />
-                <div className="h-20 w-20 rounded-2xl bg-[#1c4be8]" />
-                <div className="h-14 w-14 rounded-full bg-[#c7e649]" />
-              </div>
+              <img
+                src="./assets/images/mira-studio.jpg"
+                alt="Студия Миры Лис"
+                className="h-full w-full object-cover"
+              />
             )}
-            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-white/10 px-3 py-1 text-[10px] font-medium text-white/85 backdrop-blur">
+            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[10px] font-medium text-white/90 backdrop-blur">
               Студия Миры Лис · 2026
             </div>
           </div>
         </div>
       </section>
 
+      {/* SCROLL-DRIVEN 3D PERSPECTIVE STUDIO GALLERY REVEAL */}
+      <section
+        ref={studioRef}
+        className={compact ? 'px-4 pb-6' : 'px-8 pb-10'}
+        style={{ perspective: '1000px' }}
+      >
+        <div
+          className="relative mx-auto max-w-5xl overflow-hidden rounded-[28px] border-[1.5px] border-[#141210] bg-[#1c1816] text-white shadow-xl"
+          style={{
+            transform: enable3D
+              ? `rotateX(${tiltAngle.toFixed(2)}deg) scale(${studioScale.toFixed(3)})`
+              : undefined,
+            transformOrigin: 'center bottom',
+          }}
+        >
+          <img
+            src="./assets/images/mira-studio.jpg"
+            alt="Интерьер мастерской Миры Лис"
+            className="h-56 w-full object-cover sm:h-72"
+            style={{
+              transform: enable3D ? `scale(${(1.16 - studioP * 0.14).toFixed(3)})` : undefined,
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/90 via-[#141210]/35 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-5 sm:p-8">
+            <div>
+              <span className="inline-block rounded-full bg-[#c7e649] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#141210]">
+                Хлопковая бумага 310 г/м²
+              </span>
+              <h2 className="mt-2 font-display text-xl font-medium sm:text-3xl">
+                Примерьте раму прямо на сайте
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSize('A3');
+                setFrame('oak');
+                setSelectedPrint(PRINTS[0]);
+              }}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-[#141210]"
+            >
+              <Frame className="h-3.5 w-3.5" />
+              Примерить раму
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* INTERACTIVE PRINT SHOP CATALOG */}
       <section
-        id="mira-catalog"
+        data-sec="catalog"
         className={compact ? 'px-4 py-6' : 'px-8 py-10'}
       >
         <div className="mx-auto max-w-5xl">
@@ -558,7 +612,7 @@ export const BioSite: React.FC<InnerSiteProps> = ({
         </a>
       </footer>
 
-      {/* INTERACTIVE LIVE FRAME STUDIO LIGHTBOX */}
+      {/* LIVE WALL-FRAME LIGHTBOX */}
       <AnimatePresence>
         {selectedPrint && (
           <motion.div
@@ -575,19 +629,24 @@ export const BioSite: React.FC<InnerSiteProps> = ({
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-lg overflow-hidden rounded-3xl bg-[#fcf8f3] text-[#141210] shadow-2xl"
             >
-              {/* Gallery Wall Preview Stage with Live Frame */}
-              <div className="relative flex items-center justify-center bg-[#e5ddd2] p-6">
+              <div className="relative flex items-center justify-center overflow-hidden bg-[#e5ddd2] p-6">
+                <img
+                  src="./assets/images/mira-studio.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+                />
                 <button
                   type="button"
                   onClick={() => setSelectedPrint(null)}
                   aria-label="Закрыть просмотр работы"
-                  className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white"
+                  className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
 
                 <div
-                  className={`transition-all duration-300 ${
+                  className={`relative z-10 transition-all duration-300 ${
                     size === 'A4' ? 'w-36' : size === 'A3' ? 'w-44' : 'w-52'
                   } ${
                     frame === 'oak'
@@ -612,7 +671,6 @@ export const BioSite: React.FC<InnerSiteProps> = ({
                 </div>
                 <p className="mt-1 text-xs text-[#64564e]">{selectedPrint.desc}</p>
 
-                {/* Frame selector */}
                 <div className="mt-4">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#78685f]">
                     Оформление
@@ -641,7 +699,6 @@ export const BioSite: React.FC<InnerSiteProps> = ({
                   </div>
                 </div>
 
-                {/* Size selector */}
                 <div className="mt-3">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#78685f]">
                     Формат

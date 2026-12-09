@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { WebGLErrorBoundary } from '../components/three/WebGLErrorBoundary';
+import { useScopedScroll, useScrollProgress } from '../hooks/useSiteScroll';
 import type { InnerSiteProps } from './WeddingSite';
 
 function CafeEspressoMesh() {
@@ -53,7 +54,6 @@ function CafeEspressoMesh() {
   return (
     <group ref={groupRef}>
       <Float speed={1.7} rotationIntensity={0.18} floatIntensity={0.35}>
-        {/* Ceramic Saucer */}
         <mesh position={[0, -0.78, 0]}>
           <cylinderGeometry args={[1.38, 1.05, 0.14, 48]} />
           <meshPhysicalMaterial
@@ -64,7 +64,6 @@ function CafeEspressoMesh() {
           />
         </mesh>
 
-        {/* Matte Espresso Cup Body */}
         <mesh position={[0, -0.05, 0]}>
           <cylinderGeometry args={[0.88, 0.68, 1.32, 48]} />
           <meshPhysicalMaterial
@@ -76,13 +75,11 @@ function CafeEspressoMesh() {
           />
         </mesh>
 
-        {/* Golden Rim Accent */}
         <mesh position={[0, 0.61, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.88, 0.025, 16, 64]} />
           <meshStandardMaterial color="#e2a85c" metalness={0.88} roughness={0.2} />
         </mesh>
 
-        {/* Espresso Crema Surface */}
         <mesh position={[0, 0.54, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[0.82, 48]} />
           <meshStandardMaterial
@@ -93,17 +90,11 @@ function CafeEspressoMesh() {
           />
         </mesh>
 
-        {/* Cup Handle */}
         <mesh position={[0.92, -0.02, 0]} rotation={[0, 0, -Math.PI / 2]}>
           <torusGeometry args={[0.36, 0.085, 20, 48, Math.PI]} />
-          <meshPhysicalMaterial
-            color="#342117"
-            roughness={0.26}
-            clearcoat={0.75}
-          />
+          <meshPhysicalMaterial color="#342117" roughness={0.26} clearcoat={0.75} />
         </mesh>
 
-        {/* Orbiting Roasted Coffee Beans */}
         <group ref={beansRef}>
           {beanPositions.map((pos, idx) => (
             <mesh
@@ -113,11 +104,7 @@ function CafeEspressoMesh() {
               scale={[1, 0.65, 0.72]}
             >
               <sphereGeometry args={[0.19, 18, 18]} />
-              <meshStandardMaterial
-                color="#4d2c19"
-                roughness={0.42}
-                metalness={0.15}
-              />
+              <meshStandardMaterial color="#4d2c19" roughness={0.42} metalness={0.15} />
             </mesh>
           ))}
         </group>
@@ -195,6 +182,10 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
   onBackToPortfolio,
   enable3D = true,
 }) => {
+  const { rootRef, scrollToSection } = useScopedScroll();
+  const roastRef = useRef<HTMLDivElement>(null);
+  const roastP = useScrollProgress(roastRef, 'enter', !enable3D);
+
   const [tab, setTab] = useState<'coffee' | 'other' | 'food'>('coffee');
   const [cart, setCart] = useState<Record<string, { name: string; price: number; qty: number }>>({});
   const [cartOpen, setCartOpen] = useState(false);
@@ -259,6 +250,7 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
 
   return (
     <div
+      ref={rootRef}
       className="relative min-h-full w-full bg-[#1d130e] text-[#f5ebde] font-golos selection:bg-[#e2a85c]/30 selection:text-[#fff6eb]"
       style={{ paddingBottom: 'calc(72px + env(safe-area-inset-bottom))' }}
     >
@@ -311,12 +303,13 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
               Спешелти кофе с собой, фильтр дня и тёплые завтраки на Петроградской.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#cafe-menu"
+              <button
+                type="button"
+                onClick={() => scrollToSection('menu')}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#e2a85c] px-6 text-sm font-bold text-[#22150e] shadow-lg shadow-[#e2a85c]/20 transition hover:bg-[#f0be7a] active:scale-[0.97]"
               >
                 Смотреть меню
-              </a>
+              </button>
               <button
                 type="button"
                 onClick={() => addItem('filter', 'Фильтр дня · Эфиопия', 220)}
@@ -328,7 +321,6 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
             </div>
           </div>
 
-          {/* 3D Espresso Cup + Drink of the Day */}
           <div className={compact ? '' : 'col-span-6'}>
             <div className="relative overflow-hidden rounded-3xl border border-[#f5ebde]/12 bg-gradient-to-b from-[#2f2018] to-[#211610] p-5">
               <div className={compact ? 'h-52 w-full' : 'h-64 w-full'}>
@@ -355,7 +347,13 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
                       />
                     </Canvas>
                   </WebGLErrorBoundary>
-                ) : null}
+                ) : (
+                  <img
+                    src="./assets/images/cafe-bar.jpg"
+                    alt="Эспрессо-бар Зерно"
+                    className="h-full w-full rounded-2xl object-cover"
+                  />
+                )}
               </div>
 
               <div className="mt-2 flex items-end justify-between gap-3 border-t border-[#f5ebde]/12 pt-4">
@@ -382,26 +380,62 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
         </div>
       </header>
 
+      {/* SCROLL-ZOOM EDITORIAL ESPRESSO BAR FEATURE */}
+      <section
+        ref={roastRef}
+        className={compact ? 'px-5 pb-8' : 'px-8 pb-12 lg:px-14'}
+      >
+        <div
+          className="relative mx-auto max-w-5xl overflow-hidden rounded-[28px] border border-[#f5ebde]/15 bg-[#160e0a]"
+          style={{
+            transform: enable3D ? `scale(${(0.92 + roastP * 0.08).toFixed(3)})` : undefined,
+          }}
+        >
+          <img
+            src="./assets/images/cafe-bar.jpg"
+            alt="Обжарка и пролив кофе"
+            className="h-64 w-full object-cover sm:h-80"
+            style={{
+              transform: enable3D ? `scale(${(1.18 - roastP * 0.16).toFixed(3)})` : undefined,
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#160e0a] via-[#160e0a]/45 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-8">
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#e2a85c]">
+                Светлая обжарка · каждое утро с 8:00
+              </span>
+              <h2 className="mt-1 font-alegreya text-3xl font-bold text-[#fff6ea] sm:text-4xl">
+                Варим без спешки
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => scrollToSection('menu')}
+              className="inline-flex min-h-[42px] items-center rounded-full bg-[#f5ebde] px-5 text-xs font-bold text-[#1d130e]"
+            >
+              Выбрать напиток
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* INTERACTIVE MENU WITH CART */}
       <section
-        id="cafe-menu"
+        data-sec="menu"
         className={`bg-[#261913] ${compact ? 'px-5 py-10' : 'px-8 py-16 lg:px-14'}`}
       >
         <div className="mx-auto max-w-5xl">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2
-                className={`font-alegreya font-bold text-[#fff6ea] ${
-                  compact ? 'text-4xl' : 'text-5xl'
-                }`}
-              >
-                Меню
-              </h2>
-              <p className="mt-1 text-xs text-[#bfa790]">
-                Нажмите «+», чтобы собрать предзаказ с собой без очереди.
-              </p>
-            </div>
-          </div>
+          <h2
+            className={`font-alegreya font-bold text-[#fff6ea] ${
+              compact ? 'text-4xl' : 'text-5xl'
+            }`}
+          >
+            Меню
+          </h2>
+          <p className="mt-1 text-xs text-[#bfa790]">
+            Нажмите «+», чтобы собрать предзаказ с собой без очереди.
+          </p>
 
           <div className="mt-5 grid max-w-md grid-cols-3 rounded-full border border-[#f5ebde]/15 bg-[#1d130e] p-1">
             {(
@@ -415,18 +449,13 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`relative min-h-[42px] rounded-full text-xs font-semibold transition sm:text-sm ${
-                  tab === t.id ? 'text-[#22150e]' : 'text-[#ccb7a1] hover:text-white'
+                className={`min-h-[42px] rounded-full text-xs font-semibold transition sm:text-sm ${
+                  tab === t.id
+                    ? 'bg-[#e2a85c] text-[#22150e]'
+                    : 'text-[#ccb7a1] hover:text-white'
                 }`}
               >
-                {tab === t.id && (
-                  <motion.span
-                    layoutId="cafe-tab-pill"
-                    className="absolute inset-0 rounded-full bg-[#e2a85c]"
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                  />
-                )}
-                <span className="relative z-10">{t.label}</span>
+                {t.label}
               </button>
             ))}
           </div>
@@ -581,34 +610,46 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl border border-[#f5ebde]/12 bg-[#1d130e] p-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#e2a85c]">
-              <MapPin className="h-3.5 w-3.5" />
-              Петроградская
-            </span>
-            <h3 className="mt-2 font-alegreya text-3xl font-bold text-[#fff6ea]">
-              Большой проспект П.С., 12
-            </h3>
-            <p className="mt-2 text-sm text-[#cbb6a0]">
-              Пять минут от метро. Тёплое окно на улицу, розетки у каждого столика и свежая выпечка.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              <a
-                href="https://yandex.ru/maps/?text=Санкт-Петербург%20Большой%20проспект%20П.С.%2012"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-full bg-[#e2a85c] px-5 text-xs font-bold text-[#22150e]"
-              >
-                Открыть карту
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyAddress}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#f5ebde]/20 px-4 text-xs font-semibold text-[#f5ebde]"
-              >
-                {copiedAddr ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                {copiedAddr ? 'Скопировано' : 'Скопировать адрес'}
-              </button>
+          <div className="relative overflow-hidden rounded-3xl border border-[#f5ebde]/12 bg-[#1d130e] p-6">
+            <img
+              src="./assets/images/cafe-bar.jpg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+            />
+            <div className="relative z-10">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#e2a85c]">
+                <MapPin className="h-3.5 w-3.5" />
+                Петроградская
+              </span>
+              <h3 className="mt-2 font-alegreya text-3xl font-bold text-[#fff6ea]">
+                Большой проспект П.С., 12
+              </h3>
+              <p className="mt-2 text-sm text-[#e0cebc]">
+                Пять минут от метро. Тёплое окно на улицу, розетки у каждого столика и свежая выпечка.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <a
+                  href="https://yandex.ru/maps/?text=Санкт-Петербург%20Большой%20проспект%20П.С.%2012"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#e2a85c] px-5 text-xs font-bold text-[#22150e]"
+                >
+                  Открыть карту
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyAddress}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#f5ebde]/25 bg-black/25 px-4 text-xs font-semibold text-[#f5ebde] backdrop-blur"
+                >
+                  {copiedAddr ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  {copiedAddr ? 'Скопировано' : 'Скопировать адрес'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -650,7 +691,7 @@ export const CafeSite: React.FC<InnerSiteProps> = ({
         )}
       </AnimatePresence>
 
-      {/* CART / PRE-ORDER BOTTOM SHEET */}
+      {/* CART SHEET */}
       <AnimatePresence>
         {cartOpen && (
           <motion.div

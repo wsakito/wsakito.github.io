@@ -17,9 +17,10 @@ import {
   X,
 } from 'lucide-react';
 import { WebGLErrorBoundary } from '../components/three/WebGLErrorBoundary';
+import { useScopedScroll, useScrollProgress } from '../hooks/useSiteScroll';
 import type { InnerSiteProps } from './WeddingSite';
 
-function ArchitecturalBuildingMesh({ blueprint }: { blueprint: boolean }) {
+function LuxuryVilla3D({ blueprint }: { blueprint: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
@@ -27,134 +28,205 @@ function ArchitecturalBuildingMesh({ blueprint }: { blueprint: boolean }) {
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.damp(
         groupRef.current.rotation.y,
-        t * 0.22 + state.pointer.x * 0.6,
+        -0.55 + Math.sin(t * 0.25) * 0.28 + state.pointer.x * 0.65,
         3,
         delta
       );
       groupRef.current.rotation.x = THREE.MathUtils.damp(
         groupRef.current.rotation.x,
-        0.22 - state.pointer.y * 0.25,
+        0.18 - state.pointer.y * 0.22,
         3,
         delta
       );
     }
   });
 
-  const concreteColor = blueprint ? '#38bdf8' : '#d8d4cc';
-  const darkMetal = blueprint ? '#d96b27' : '#242933';
-  const glassColor = blueprint ? '#7dd3fc' : '#182b44';
+  const concrete = blueprint ? '#38bdf8' : '#e0dcd4';
+  const darkStone = blueprint ? '#0284c7' : '#252931';
+  const wood = blueprint ? '#d96b27' : '#a8693b';
+  const glass = blueprint ? '#7dd3fc' : '#12263f';
 
   return (
-    <group ref={groupRef} position={[0, -0.25, 0]}>
-      <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.16}>
-        {/* Architectural Base Site Grid */}
+    <group ref={groupRef} position={[0, -0.38, 0]} scale={0.94}>
+      <Float speed={0.9} rotationIntensity={0.05} floatIntensity={0.1}>
+        {/* Architectural Site Base Grid */}
         <gridHelper
-          args={[5.6, 14, '#d96b27', '#262b36']}
-          position={[0, -0.82, 0]}
+          args={[6.8, 18, '#d96b27', '#232833']}
+          position={[0, -0.58, 0]}
         />
 
-        {/* Foundation Plinth */}
-        <mesh position={[0, -0.72, 0]}>
-          <boxGeometry args={[2.8, 0.16, 2.1]} />
+        {/* Landscaped Site Terrace Plinth */}
+        <mesh position={[0, -0.48, 0]}>
+          <boxGeometry args={[3.9, 0.18, 2.75]} />
           <meshStandardMaterial
-            color={darkMetal}
+            color={darkStone}
             wireframe={blueprint}
-            roughness={0.6}
+            roughness={0.75}
           />
         </mesh>
 
-        {/* Ground Floor Concrete Core */}
-        <mesh position={[-0.35, -0.26, 0]}>
-          <boxGeometry args={[1.65, 0.76, 1.45]} />
-          <meshStandardMaterial
-            color={concreteColor}
-            wireframe={blueprint}
-            roughness={0.45}
-            metalness={0.08}
-          />
-        </mesh>
-
-        {/* Ground Floor Panoramic Glass Hall */}
-        <mesh position={[0.72, -0.26, 0.05]}>
-          <boxGeometry args={[0.92, 0.72, 1.28]} />
+        {/* Infinity Reflecting Pool along front terrace */}
+        <mesh position={[0.45, -0.37, 0.92]}>
+          <boxGeometry args={[2.55, 0.05, 0.66]} />
           <meshPhysicalMaterial
-            color={glassColor}
+            color={blueprint ? '#38bdf8' : '#1c6d7a'}
             wireframe={blueprint}
-            roughness={0.08}
+            roughness={0.05}
             metalness={0.2}
-            transmission={blueprint ? 0 : 0.45}
             clearcoat={1}
           />
         </mesh>
 
-        {/* Warm Interior Lighting Strip (visible in facade mode) */}
+        {/* Ground Floor Structural Left Concrete Wing */}
+        <mesh position={[-0.92, 0.04, -0.22]}>
+          <boxGeometry args={[1.55, 0.88, 1.52]} />
+          <meshStandardMaterial
+            color={concrete}
+            wireframe={blueprint}
+            roughness={0.5}
+          />
+        </mesh>
+
+        {/* Recessed Ground Floor Panoramic Glass Living Room */}
+        <mesh position={[0.58, 0.02, -0.18]}>
+          <boxGeometry args={[1.65, 0.82, 1.24]} />
+          <meshPhysicalMaterial
+            color={glass}
+            wireframe={blueprint}
+            roughness={0.08}
+            metalness={0.35}
+            clearcoat={1}
+          />
+        </mesh>
+
+        {/* Warm Glowing Interior Living Room Core */}
         {!blueprint && (
-          <mesh position={[0.68, -0.26, 0.05]}>
-            <boxGeometry args={[0.72, 0.48, 0.96]} />
-            <meshBasicMaterial color="#f59e0b" transparent opacity={0.34} />
+          <mesh position={[0.56, 0.0, -0.2]}>
+            <boxGeometry args={[1.42, 0.62, 0.94]} />
+            <meshBasicMaterial color="#ffb86c" transparent opacity={0.42} />
           </mesh>
         )}
 
-        {/* Cantilevered 2nd Floor Monolith Slab */}
-        <mesh position={[0.18, 0.36, 0.12]}>
-          <boxGeometry args={[2.55, 0.56, 1.52]} />
+        {/* Vertical Cedar Brise-Soleil Architectural Slats */}
+        {[-0.12, 0.02, 0.16, 0.3, 0.44].map((x, idx) => (
+          <mesh key={idx} position={[x, 0.04, 0.48]}>
+            <boxGeometry args={[0.045, 0.84, 0.07]} />
+            <meshStandardMaterial
+              color={wood}
+              wireframe={blueprint}
+              roughness={0.55}
+            />
+          </mesh>
+        ))}
+
+        {/* Architectural Steel Columns supporting cantilever */}
+        {[
+          [1.45, 0.04, 0.42],
+          [1.45, 0.04, -0.78],
+        ].map(([x, y, z], idx) => (
+          <mesh key={idx} position={[x, y, z]}>
+            <cylinderGeometry args={[0.042, 0.042, 0.86, 16]} />
+            <meshStandardMaterial
+              color={darkStone}
+              wireframe={blueprint}
+              metalness={0.8}
+              roughness={0.25}
+            />
+          </mesh>
+        ))}
+
+        {/* Warm Timber Soffit Underside of Cantilever */}
+        <mesh position={[0.14, 0.49, -0.12]}>
+          <boxGeometry args={[3.36, 0.07, 1.72]} />
           <meshStandardMaterial
-            color={concreteColor}
+            color={wood}
             wireframe={blueprint}
-            roughness={0.4}
-            metalness={0.1}
+            roughness={0.5}
           />
         </mesh>
 
-        {/* Cantilevered Dark Steel Band */}
-        <mesh position={[0.18, 0.68, 0.12]}>
-          <boxGeometry args={[2.62, 0.08, 1.58]} />
+        {/* Cantilevered 2nd Floor Monolith Fascia Slab */}
+        <mesh position={[0.14, 0.58, -0.12]}>
+          <boxGeometry args={[3.44, 0.13, 1.8]} />
           <meshStandardMaterial
-            color={darkMetal}
+            color={concrete}
             wireframe={blueprint}
-            metalness={0.7}
-            roughness={0.25}
+            roughness={0.42}
           />
         </mesh>
 
-        {/* Upper Penthouse Glass Pavilion */}
-        <mesh position={[-0.3, 1.04, -0.05]}>
-          <boxGeometry args={[1.4, 0.62, 1.1]} />
+        {/* 2nd Floor Master Suite Concrete Volume */}
+        <mesh position={[-0.36, 1.0, -0.22]}>
+          <boxGeometry args={[2.05, 0.72, 1.38]} />
+          <meshStandardMaterial
+            color={concrete}
+            wireframe={blueprint}
+            roughness={0.45}
+          />
+        </mesh>
+
+        {/* 2nd Floor Corner Panoramic Glazing */}
+        <mesh position={[0.25, 0.99, 0.18]}>
+          <boxGeometry args={[1.18, 0.66, 0.62]} />
           <meshPhysicalMaterial
-            color={glassColor}
+            color={glass}
             wireframe={blueprint}
             roughness={0.08}
-            metalness={0.25}
-            transmission={blueprint ? 0 : 0.4}
+            metalness={0.35}
             clearcoat={1}
           />
         </mesh>
 
-        {/* Roof Parapet + Copper Accent Beam */}
-        <mesh position={[-0.3, 1.39, -0.05]}>
-          <boxGeometry args={[1.56, 0.09, 1.24]} />
-          <meshStandardMaterial
-            color="#d96b27"
-            emissive="#d96b27"
-            emissiveIntensity={blueprint ? 0.8 : 0.25}
+        {/* Warm Interior Glow on 2nd Floor */}
+        {!blueprint && (
+          <mesh position={[0.22, 0.98, 0.14]}>
+            <boxGeometry args={[0.98, 0.48, 0.42]} />
+            <meshBasicMaterial color="#ffca85" transparent opacity={0.38} />
+          </mesh>
+        )}
+
+        {/* Rooftop Terrace Glass Balustrade Railing */}
+        <mesh position={[1.25, 0.78, 0.68]}>
+          <boxGeometry args={[1.15, 0.26, 0.03]} />
+          <meshPhysicalMaterial
+            color={blueprint ? '#7dd3fc' : '#88b4d8'}
+            transparent
+            opacity={0.45}
             wireframe={blueprint}
-            metalness={0.6}
-            roughness={0.3}
           />
         </mesh>
 
-        {/* Structural Support Columns */}
+        {/* Sculpted Floating Roof Deck + Copper Accent Fascia */}
+        <mesh position={[-0.18, 1.41, -0.16]}>
+          <boxGeometry args={[2.68, 0.11, 1.62]} />
+          <meshStandardMaterial
+            color={darkStone}
+            wireframe={blueprint}
+            metalness={0.65}
+            roughness={0.3}
+          />
+        </mesh>
+        <mesh position={[-0.18, 1.48, -0.16]}>
+          <boxGeometry args={[2.72, 0.04, 1.66]} />
+          <meshStandardMaterial
+            color="#d96b27"
+            emissive="#d96b27"
+            emissiveIntensity={blueprint ? 0.9 : 0.3}
+            wireframe={blueprint}
+          />
+        </mesh>
+
+        {/* Minimalist Architectural Pine Trees on Left Site Edge */}
         {[
-          [1.25, -0.26, 0.65],
-          [1.25, -0.26, -0.55],
-        ].map(([x, y, z], idx) => (
+          [-1.72, -0.05, 0.72, 0.24, 0.75],
+          [-1.58, 0.04, -0.95, 0.28, 0.9],
+        ].map(([x, y, z, r, h], idx) => (
           <mesh key={idx} position={[x, y, z]}>
-            <cylinderGeometry args={[0.045, 0.045, 0.78, 16]} />
+            <coneGeometry args={[r, h, 8]} />
             <meshStandardMaterial
-              color="#d96b27"
+              color={blueprint ? '#38bdf8' : '#2d4739'}
               wireframe={blueprint}
-              metalness={0.75}
-              roughness={0.25}
+              roughness={0.8}
             />
           </mesh>
         ))}
@@ -170,8 +242,9 @@ const PROJECTS = [
     type: 'Частная резиденция',
     area: '340 м²',
     term: '9 месяцев',
-    material: 'Архитектурный бетон и алюминиевый витраж',
+    material: 'Архитектурный бетон, лиственница и панорамный витраж',
     status: 'Сдан в 2026',
+    photo: './assets/images/villa-nord.jpg',
   },
   {
     id: 'vector',
@@ -179,8 +252,9 @@ const PROJECTS = [
     type: 'Коммерческий объект',
     area: '4 200 м²',
     term: '16 месяцев',
-    material: 'Монолитный каркас, вентфасад из кортена',
+    material: 'Монолитный каркас, тёмное стекло и медный акцентный фасад',
     status: 'Введён в эксплуатацию',
+    photo: './assets/images/bc-vector.jpg',
   },
   {
     id: 'horizon',
@@ -188,8 +262,9 @@ const PROJECTS = [
     type: 'Малоэтажный девелопмент',
     area: '1 850 м²',
     term: '12 месяцев',
-    material: 'Монолит + клинкерный кирпич и панорамные террасы',
+    material: 'Монолит, клинкерный кирпич и видовые террасы',
     status: 'Финальная отделка',
+    photo: './assets/images/house-horizon.jpg',
   },
 ];
 
@@ -211,6 +286,10 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
   onBackToPortfolio,
   enable3D = true,
 }) => {
+  const { rootRef, scrollToSection } = useScopedScroll();
+  const apertureRef = useRef<HTMLDivElement>(null);
+  const apertureP = useScrollProgress(apertureRef, 'enter', !enable3D);
+
   const [blueprint, setBlueprint] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(0);
@@ -237,7 +316,7 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
     setNotes(
       `${objMeta.label}, ${area} м², формат «${finMeta.label}» (ориентир ~${totalMln} млн ₽, ${estMonths} мес.)`
     );
-    document.getElementById('build-contact')?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('contact');
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -250,14 +329,18 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
     setSent(true);
   };
 
+  const cardScale = 0.9 + apertureP * 0.1;
+  const imgZoom = 1.18 - apertureP * 0.16;
+
   return (
     <div
+      ref={rootRef}
       className="min-h-full w-full bg-[#edeae4] text-[#14161a] font-manrope selection:bg-[#d96b27]/25"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       {/* STICKY ARCHITECTURAL HEADER */}
       <header
-        className="sticky top-0 z-30 border-b border-black/10 bg-[#edeae4]/90 backdrop-blur-xl"
+        className="sticky top-0 z-30 border-b border-black/10 bg-[#edeae4]/92 backdrop-blur-xl"
         style={{ paddingTop: standalone ? 'env(safe-area-inset-top)' : undefined }}
       >
         <div
@@ -265,33 +348,37 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
             compact ? 'px-4' : 'px-8'
           }`}
         >
-          <a href="#build-top" className="flex items-center gap-2.5 font-display text-sm font-medium tracking-tight text-[#14161a]">
+          <button
+            type="button"
+            onClick={() => scrollToSection('top')}
+            className="flex items-center gap-2.5 font-display text-sm font-medium tracking-tight text-[#14161a]"
+          >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14161a] text-[#d96b27]">
               <Building2 className="h-4 w-4" />
             </span>
             МОНОЛИТ СТРОЙ
-          </a>
+          </button>
 
           {compact ? (
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Меню"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/15 bg-white/70"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/15 bg-white/75"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           ) : (
             <div className="flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[#3b4049]">
-              <a href="#build-projects" className="hover:text-[#d96b27]">
+              <button type="button" onClick={() => scrollToSection('projects')} className="hover:text-[#d96b27]">
                 Объекты
-              </a>
-              <a href="#build-calc" className="hover:text-[#d96b27]">
+              </button>
+              <button type="button" onClick={() => scrollToSection('calc')} className="hover:text-[#d96b27]">
                 Смета
-              </a>
-              <a href="#build-stages" className="hover:text-[#d96b27]">
+              </button>
+              <button type="button" onClick={() => scrollToSection('stages')} className="hover:text-[#d96b27]">
                 Этапы
-              </a>
+              </button>
               {standalone && onBackToPortfolio && (
                 <button
                   type="button"
@@ -301,12 +388,13 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
                   ← Sakito
                 </button>
               )}
-              <a
-                href="#build-contact"
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
                 className="inline-flex min-h-[38px] items-center rounded-lg bg-[#14161a] px-4 text-xs font-semibold normal-case tracking-normal text-white transition hover:bg-[#d96b27]"
               >
                 Получить смету
-              </a>
+              </button>
             </div>
           )}
         </div>
@@ -321,20 +409,23 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
             >
               <div className="flex flex-col divide-y divide-black/10 text-sm font-semibold">
                 {[
-                  { href: '#build-projects', label: 'Реализованные объекты' },
-                  { href: '#build-calc', label: 'Калькулятор сметы' },
-                  { href: '#build-stages', label: 'Этапы строительства' },
-                  { href: '#build-contact', label: 'Связаться с инженером' },
+                  { sec: 'projects', label: 'Реализованные объекты' },
+                  { sec: 'calc', label: 'Калькулятор сметы' },
+                  { sec: 'stages', label: 'Этапы строительства' },
+                  { sec: 'contact', label: 'Связаться с инженером' },
                 ].map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex min-h-[46px] items-center justify-between"
+                  <button
+                    key={l.sec}
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      scrollToSection(l.sec);
+                    }}
+                    className="flex min-h-[46px] items-center justify-between text-left"
                   >
                     {l.label}
                     <ArrowRight className="h-4 w-4 text-[#d96b27]" />
-                  </a>
+                  </button>
                 ))}
                 {standalone && onBackToPortfolio && (
                   <button
@@ -351,26 +442,34 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
         </AnimatePresence>
       </header>
 
-      {/* DARK ARCHITECTURAL HERO + 3D BUILDING MODEL */}
+      {/* DARK ARCHITECTURAL HERO + UPGRADED 3D VILLA MODEL */}
       <section
-        id="build-top"
+        data-sec="top"
         className={`relative overflow-hidden bg-[#111317] text-[#f4f1eb] ${
           compact ? 'px-4 py-9' : 'px-8 py-16 lg:px-14'
         }`}
       >
+        <img
+          src="./assets/images/villa-nord.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111317]/80 via-[#111317]/88 to-[#111317]" />
+
         <div
-          className={`mx-auto max-w-6xl grid gap-8 ${
+          className={`relative z-10 mx-auto max-w-6xl grid gap-8 ${
             compact ? 'grid-cols-1' : 'grid-cols-12 items-center'
           }`}
         >
           <div className={compact ? '' : 'col-span-6'}>
-            <div className="inline-flex items-center gap-2 border border-white/15 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e09d6f]">
+            <div className="inline-flex items-center gap-2 border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e09d6f]">
               <HardHat className="h-3.5 w-3.5 text-[#d96b27]" />
               Генподряд и монолит · СРО
             </div>
             <h1
-              className={`mt-4 font-display font-normal leading-[1.02] tracking-[-0.03em] ${
-                compact ? 'text-[2rem]' : 'text-4xl lg:text-5xl'
+              className={`mt-4 font-display font-normal leading-[1.04] tracking-[-0.03em] ${
+                compact ? 'text-[1.85rem]' : 'text-4xl lg:text-5xl'
               }`}
             >
               Строим дома и бизнес-центры с фиксированной сметой
@@ -379,52 +478,55 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
               Собственный проектный отдел, технадзор на каждом этапе и гарантия 10 лет на несущие конструкции.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#build-calc"
+              <button
+                type="button"
+                onClick={() => scrollToSection('calc')}
                 className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#d96b27] px-5 text-sm font-bold text-white transition hover:bg-[#e57c3a] sm:flex-none"
               >
                 <Calculator className="h-4 w-4" />
                 Рассчитать объект
-              </a>
-              <a
-                href="#build-projects"
-                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition hover:bg-white/10 sm:flex-none"
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('projects')}
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] px-5 text-sm font-semibold text-white transition hover:bg-white/10 sm:flex-none"
               >
                 Объекты
-              </a>
+              </button>
             </div>
           </div>
 
-          {/* 3D Interactive Architectural Model with Blueprint Mode */}
+          {/* 3D Interactive Architectural Villa Model with Facade/Blueprint toggle */}
           <div
-            className={`relative overflow-hidden rounded-2xl border border-white/12 bg-[#0c0e12] ${
-              compact ? 'h-64' : 'col-span-6 h-[360px]'
+            className={`relative overflow-hidden rounded-2xl border border-white/15 bg-[#0c0f15]/90 ${
+              compact ? 'h-64' : 'col-span-6 h-[380px]'
             }`}
           >
             {enable3D ? (
               <WebGLErrorBoundary fallback={null}>
                 <Canvas
                   dpr={[1, 1.5]}
-                  camera={{ position: [3.2, 2.2, 4.1], fov: 38 }}
+                  camera={{ position: [3.8, 2.35, 4.6], fov: 36 }}
                   gl={{ antialias: true, alpha: true }}
                 >
-                  <ambientLight intensity={0.55} />
-                  <directionalLight position={[5, 8, 5]} intensity={2.2} color="#fff3e2" />
+                  <ambientLight intensity={0.62} />
+                  <directionalLight position={[6, 9, 5]} intensity={2.2} color="#fff2df" />
                   <pointLight position={[-4, 2, -2]} intensity={1.3} color="#d96b27" />
-                  <Environment preset="city" environmentIntensity={0.45} />
-                  <ArchitecturalBuildingMesh blueprint={blueprint} />
+                  <Environment preset="city" environmentIntensity={0.5} />
+                  <LuxuryVilla3D blueprint={blueprint} />
                 </Canvas>
               </WebGLErrorBoundary>
             ) : (
-              <div className="flex h-full items-center justify-center">
-                <div className="h-24 w-36 border-2 border-[#d96b27]/70 bg-white/5" />
-              </div>
+              <img
+                src="./assets/images/villa-nord.jpg"
+                alt="Вилла Норд"
+                className="h-full w-full object-cover"
+              />
             )}
 
-            {/* Mode Toggle: Facade vs Blueprint */}
             <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-              <span className="rounded-lg bg-black/65 px-2.5 py-1 text-[11px] font-medium text-slate-300 backdrop-blur">
-                {blueprint ? 'Конструктивная схема' : 'Архитектурный макет'}
+              <span className="rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-medium text-slate-200 backdrop-blur">
+                {blueprint ? 'Конструктивный чертёж' : 'Макет виллы · 360°'}
               </span>
               <div className="flex rounded-lg border border-white/15 bg-black/75 p-0.5 backdrop-blur">
                 <button
@@ -451,9 +553,10 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
         </div>
       </section>
 
-      {/* REALIZED OBJECTS SWITCHER */}
+      {/* SCROLL-EXPANDING REAL PHOTO OBJECTS SHOWCASE */}
       <section
-        id="build-projects"
+        ref={apertureRef}
+        data-sec="projects"
         className={compact ? 'px-4 py-10' : 'px-8 py-16 lg:px-14'}
       >
         <div className="mx-auto max-w-6xl">
@@ -470,7 +573,7 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
                 className={`min-h-[42px] rounded-xl border px-4 text-xs font-bold transition ${
                   activeProject === idx
                     ? 'border-[#14161a] bg-[#14161a] text-white'
-                    : 'border-black/15 bg-white/75 text-[#2c3038] hover:border-black/40'
+                    : 'border-black/15 bg-white/80 text-[#2c3038] hover:border-black/40'
                 }`}
               >
                 {p.name}
@@ -481,44 +584,67 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
           <AnimatePresence mode="wait">
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className={`mt-4 grid gap-4 rounded-3xl border border-black/12 bg-[#f7f5f0] p-5 sm:p-7 ${
-                compact ? 'grid-cols-1' : 'grid-cols-12 items-center'
-              }`}
+              style={{
+                transform: enable3D ? `scale(${cardScale.toFixed(3)})` : undefined,
+              }}
+              className="relative mt-5 overflow-hidden rounded-[28px] bg-[#14171d] text-white shadow-2xl transition-transform duration-150"
             >
-              <div className={compact ? '' : 'col-span-7'}>
-                <span className="inline-flex rounded-md bg-[#d96b27]/15 px-2.5 py-1 text-[11px] font-bold text-[#b85315]">
-                  {project.status}
-                </span>
-                <h3 className="mt-3 font-display text-2xl font-normal text-[#14161a]">
-                  {project.name}
-                </h3>
-                <p className="mt-1 text-sm text-[#575d68]">{project.type}</p>
-                <p className="mt-3 text-sm text-[#2d3138]">{project.material}</p>
-              </div>
+              {/* FULL-BLEED ARCHITECTURAL PHOTOGRAPH BACKDROP */}
+              <img
+                src={project.photo}
+                alt={project.name}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-300"
+                style={{
+                  transform: enable3D ? `scale(${imgZoom.toFixed(3)})` : 'scale(1.02)',
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1016] via-[#0d1016]/65 to-[#0d1016]/35" />
+
               <div
-                className={`grid grid-cols-2 gap-3 ${
-                  compact ? '' : 'col-span-5'
+                className={`relative z-10 grid gap-6 p-6 sm:p-10 ${
+                  compact
+                    ? 'min-h-[380px] grid-cols-1 content-end'
+                    : 'min-h-[420px] grid-cols-12 items-end'
                 }`}
               >
-                <div className="rounded-2xl border border-black/10 bg-white p-4">
-                  <div className="flex items-center gap-1.5 text-xs text-[#69707c]">
-                    <Ruler className="h-3.5 w-3.5 text-[#d96b27]" />
-                    Площадь
-                  </div>
-                  <div className="mt-1.5 font-display text-xl font-medium">
-                    {project.area}
-                  </div>
+                <div className={compact ? '' : 'col-span-7'}>
+                  <span className="inline-flex rounded-full border border-[#f19253]/40 bg-[#d96b27]/25 px-3 py-1 text-[11px] font-bold text-[#ffd2b0] backdrop-blur-md">
+                    {project.status}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-normal text-white sm:text-4xl">
+                    {project.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-slate-200">{project.type}</p>
+                  <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-slate-300">
+                    {project.material}
+                  </p>
                 </div>
-                <div className="rounded-2xl border border-black/10 bg-white p-4">
-                  <div className="flex items-center gap-1.5 text-xs text-[#69707c]">
-                    <Compass className="h-3.5 w-3.5 text-[#d96b27]" />
-                    Срок
+
+                <div
+                  className={`grid grid-cols-2 gap-3 ${
+                    compact ? '' : 'col-span-5'
+                  }`}
+                >
+                  <div className="rounded-2xl border border-white/15 bg-black/45 p-3.5 backdrop-blur-md sm:p-4">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-300">
+                      <Ruler className="h-3.5 w-3.5 text-[#f19253]" />
+                      Площадь
+                    </div>
+                    <div className="mt-1.5 font-display text-base font-medium text-white sm:text-xl">
+                      {project.area}
+                    </div>
                   </div>
-                  <div className="mt-1.5 font-display text-xl font-medium">
-                    {project.term}
+                  <div className="rounded-2xl border border-white/15 bg-black/45 p-3.5 backdrop-blur-md sm:p-4">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-300">
+                      <Compass className="h-3.5 w-3.5 text-[#f19253]" />
+                      Срок
+                    </div>
+                    <div className="mt-1.5 font-display text-sm font-medium leading-snug text-white sm:text-xl">
+                      {project.term}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -529,7 +655,7 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
 
       {/* INTERACTIVE CONSTRUCTION ESTIMATOR */}
       <section
-        id="build-calc"
+        data-sec="calc"
         className={`border-y border-black/10 bg-[#f7f5f0] ${
           compact ? 'px-4 py-10' : 'px-8 py-16 lg:px-14'
         }`}
@@ -637,7 +763,7 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
 
       {/* STAGES */}
       <section
-        id="build-stages"
+        data-sec="stages"
         className={compact ? 'px-4 py-10' : 'px-8 py-14 lg:px-14'}
       >
         <div className="mx-auto max-w-6xl">
@@ -663,7 +789,7 @@ export const ConstructionSite: React.FC<InnerSiteProps> = ({
 
       {/* CONSULTATION FORM */}
       <section
-        id="build-contact"
+        data-sec="contact"
         className={`border-t border-black/10 bg-[#f7f5f0] ${
           compact ? 'px-4 py-10' : 'px-8 py-16 lg:px-14'
         }`}
