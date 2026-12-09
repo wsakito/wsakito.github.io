@@ -1,3 +1,5 @@
 .hallmark/
 **/.hallmark/
 node_modules/
+dist/
+*.tsbuildinfo
